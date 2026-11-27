@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String?
+  image     String?
+  role      String     @default("customer")
+  createdAt DateTime   @default(now())
+  cartItems CartItem[]
+  orders    Order[]
+}
+
+model Product {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  category    String
+  subCategory String?
+  price       Int
+  basePrice   Int        @default(0)
+  badge       String?
+  accent      String     @default("#FF5A1F")
+  description String     @default("")
+  specs       String     @default("[]")
+  imageUrl    String
+  gallery     String     @default("[]")
+  frames360   String     @default("[]")
+  videoUrl    String?
+  inStock     Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  cartItems   CartItem[]
+  offers      CycleService[]
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  userId    String
+  productId String
+  qty               Int    @default(1)
+  selectedServices  String @default("[]")
+  user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id             String      @id
+  userId         String
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customerName   String
+  customerEmail  String
+  phone          String
+  address        String      @default("")
+  status         String
+  fulfillment    String
+  paymentMode    String
+  paymentRef     String?
+  subtotal       Int
+  deliveryCharge Int
+  total          Int
+  billChannel    String?
+  billSentAt     DateTime?
+  createdAt      DateTime    @default(now())
+  items          OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  name      String
+  price     Int
+  qty       Int
+  kind      String  @default("cycle")
+}
+
+model Service {
+  id          String         @id @default(cuid())
+  name        String
+  description String         @default("")
+  price       Int
+  active      Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  offers      CycleService[]
+}
+
+model CycleService {
+  productId String
+  serviceId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([productId, serviceId])
+}
+
+model CounterBill {
+  id           String            @id
+  customerName String
+  phone        String
+  email        String            @default("")
+  channel      String
+  subtotal     Int
+  total        Int
+  billChannel  String?
+  createdAt    DateTime          @default(now())
+  lines        CounterBillLine[]
+}
+
+model CounterBillLine {
+  id        String      @id @default(cuid())
+  billId    String
+  bill      CounterBill @relation(fields: [billId], references: [id], onDelete: Cascade)
+  productId String?
+  name      String
+  kind      String
+  qty       Int
+  unitPrice Int
+}

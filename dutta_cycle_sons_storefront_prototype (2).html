@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dutta Cycle &amp; Sons | Modern Cycle Store, E-Bikes &amp; Accessories</title>
+  <!-- Google Fonts: Inter & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js CDN for Interactive 360° Studio Cycle Viewer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0F',
+            charcoal: '#14141A',
+            carbon: '#1C1C24',
+            blaze: '#FF5A1F',
+            blazeHover: '#FF7340',
+            whatsapp: '#25D366',
+            whatsappHover: '#1EBE5D'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+            brand: ['Oswald', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar & animations */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0B0F; }
+    ::-webkit-scrollbar-thumb { background: #2A2A35; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF5A1F; }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    .hotspot-ring { animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+    @keyframes roadMove {
+      0% { background-position: 0 0; }
+      100% { background-position: -120px 0; }
+    }
+    .hero-motion-grid {
+      background-image: linear-gradient(to right, rgba(255, 90, 31, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: roadMove 4s linear infinite;
+    }
+    .hero-paused { animation-play-state: paused !important; }
+  </style>
+</head>
+<body class="bg-obsidian text-neutral-100 font-sans antialiased selection:bg-blaze selection:text-white overflow-x-hidden">
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div id="toast-msg" class="px-5 py-3 rounded-2xl bg-charcoal border border-blaze/50 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2">
+      <span>✓</span><span>Updated!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-blaze/15 border border-blaze/40 flex items-center justify-center text-blaze group-hover:bg-blaze group-hover:text-white transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="5.5" cy="17.5" r="3.5" />
+            <circle cx="18.5" cy="17.5" r="3.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-brand text-lg sm:text-xl font-bold tracking-wider text-white leading-none">DUTTA CYCLE &amp; SONS</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mt-0.5">ESTD. 1982 • Cycles &amp; E-Bikes</div>
+        </div>
+      </a>
+
+      <!-- Desktop Category Nav -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <button onclick="jumpToCategory('mtb')" class="px-3 py-2 rounded-xl text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/5 transition-colors">MTB</button>
+        <button onclick="jumpToCategory('road')" class="px-3 py-2 rounded-xl text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/5 transition-colors">Road</button>
+        <button onclick="jumpToCategory('ebike')" class="px-3 py-2 rounded-xl text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/5 transition-colors">E-Bikes</button>
+        <button onclick="jumpToCategory('kids')" class="px-3 py-2 rounded-xl text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/5 transition-colors">Kids</button>
+        <button onclick="jumpToCategory('accessories')" class="px-3 py-2 rounded-xl text-sm font-semibold text-white hover:bg-white/5 transition-colors inline-flex items-center gap-1.5">
+          <span>Accessories</span>
+          <span class="px-1.5 py-0.5 rounded bg-blaze text-[9px] font-bold uppercase tracking-wider">NEW</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: Manage Store + Track Order + Query & Pay Drawer + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          onclick="openAdminModal('manage')"
+          title="Manage Store Products & Prices"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-charcoal hover:bg-carbon border border-white/15 hover:border-amber-400/60 text-neutral-300 hover:text-amber-300 font-semibold text-xs sm:text-sm transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Manage Store</span>
+        </button>
+
+        <button
+          onclick="openTrackModal()"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-charcoal hover:bg-carbon border border-white/15 hover:border-blaze/60 text-neutral-200 hover:text-white font-semibold text-xs sm:text-sm transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-blaze" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Track Order</span>
+        </button>
+
+        <button
+          onclick="openDrawer()"
+          class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-blaze hover:bg-blazeHover text-white font-bold text-xs sm:text-sm shadow-lg shadow-blaze/25 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Query &amp; Pay</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.5 rounded-full bg-obsidian text-blaze text-[11px] font-extrabold leading-none">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-white/10 text-neutral-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 py-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="jumpToCategory('mtb'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-obsidian text-left text-sm font-medium text-neutral-200">Mountain Bikes</button>
+        <button onclick="jumpToCategory('road'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-obsidian text-left text-sm font-medium text-neutral-200">Road Cycles</button>
+        <button onclick="jumpToCategory('ebike'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-obsidian text-left text-sm font-medium text-neutral-200">Electric Cycles</button>
+        <button onclick="jumpToCategory('kids'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-obsidian text-left text-sm font-medium text-neutral-200">Kids &amp; Junior</button>
+      </div>
+      <button onclick="jumpToCategory('accessories'); toggleMobileMenu()" class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-white bg-obsidian">
+        <span>Accessories &amp; Rider Gear</span>
+        <span class="px-2 py-0.5 rounded bg-blaze text-[10px] font-bold">NEW</span>
+      </button>
+      <button onclick="openTrackModal(); toggleMobileMenu()" class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-blaze bg-blaze/10 border border-blaze/25">
+        <span>Track Your Order</span>
+        <span class="text-xs font-mono">LIVE &rarr;</span>
+      </button>
+      <button onclick="openAdminModal('manage'); toggleMobileMenu()" class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/25">
+        <span>Manage Store (Add / Edit Prices)</span>
+        <span class="text-xs font-mono">ADMIN &rarr;</span>
+      </button>
+      <a href="#custom-order" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-whatsapp hover:bg-white/5">Custom Order (Photo on WhatsApp)</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION (CINEMATIC VIDEO-STYLE SHOWCASE)
+       ========================================================= -->
+  <section id="top" class="relative overflow-hidden border-b border-white/10">
+    <!-- Animated Motion Background -->
+    <div id="hero-motion-bg" class="absolute inset-0 hero-motion-grid opacity-70 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-obsidian via-obsidian/85 to-blaze/15 pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blaze/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-blaze/40 text-xs font-semibold text-neutral-200">
+            <span class="w-2 h-2 rounded-full bg-blaze animate-pulse"></span>
+            <span>2026 COLLECTION • DIRECT UPI &amp; BANK EMI ABOVE ₹6,000</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase leading-[0.95] tracking-tight text-white">
+            Engineered For <span class="text-blaze">Every Terrain.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-300 max-w-xl leading-relaxed">
+            Explore performance Mountain Bikes, aerodynamic Road Cycles, long-range Electric Cycles, Kids Series, and genuine Rider Accessories at <strong class="text-white">Dutta Cycle &amp; Sons</strong>. Reserve with ₹0 advance for Store Pickup, or pay directly via UPI / Partner Bank EMI for doorstep delivery.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-blaze hover:bg-blazeHover text-white font-bold text-sm shadow-xl shadow-blaze/30 transition-all active:scale-95">
+              Explore Cycles &rarr;
+            </a>
+            <button onclick="jumpToCategory('accessories')" class="px-5 py-3.5 rounded-xl bg-charcoal hover:bg-carbon border border-white/15 text-white font-semibold text-sm transition-all active:scale-95">
+              Shop Accessories
+            </button>
+            <button onclick="openTrackModal()" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-200 font-semibold text-sm transition-all active:scale-95">
+              Track Order
+            </button>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
+            <div class="p-3 rounded-2xl bg-charcoal/80 border border-white/10">
+              <div class="font-display text-xl sm:text-2xl font-bold text-white">₹0</div>
+              <div class="text-[11px] text-neutral-400">Store Pickup Advance</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-charcoal/80 border border-white/10">
+              <div class="font-display text-xl sm:text-2xl font-bold text-blaze">Bank EMI</div>
+              <div class="text-[11px] text-neutral-400">On Cycles &gt; ₹6,000</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-charcoal/80 border border-white/10">
+              <div class="font-display text-xl sm:text-2xl font-bold text-whatsapp">WhatsApp</div>
+              <div class="text-[11px] text-neutral-400">Instant Digital GST Bill</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Video-Style Flagship Frame -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-charcoal border border-white/15 p-5 sm:p-6 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-blaze/15 border border-blaze/40 text-blaze text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blaze animate-pulse"></span>
+                LIVE HD VIDEO REEL
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleHeroVideoMute()" id="hero-mute-btn" class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/15 text-[11px] font-semibold text-neutral-300 hover:text-white">
+                  🔇 Muted
+                </button>
+                <button onclick="toggleHeroMotion()" id="hero-motion-btn" class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/15 text-[11px] font-semibold text-neutral-300 hover:text-white">
+                  ⏸ Pause
+                </button>
+              </div>
+            </div>
+
+            <!-- Real Playable HTML5 Hero Cycling Video with High-Res Poster Fallback -->
+            <div class="relative rounded-2xl bg-gradient-to-b from-carbon to-obsidian border border-white/10 overflow-hidden aspect-video flex items-center justify-center group">
+              <video
+                id="hero-showcase-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                poster="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1000&q=80"
+                class="w-full h-full object-cover"
+              >
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-cyclist-riding-a-mountain-bike-through-a-forest-42264-large.mp4" type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-neutral-200">
+                  TRAIL TEST • 4K READY
+                </span>
+                <a href="#showcase-360" class="px-2.5 py-1 rounded-lg bg-blaze/90 hover:bg-blaze text-white text-[10px] font-bold transition-colors">
+                  🔄 Try 360° View
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-lg font-bold uppercase text-white">Raptor Pro Trail 29T</div>
+                <div class="text-xs text-neutral-400">21-Speed Shimano • Hydraulic Discs</div>
+              </div>
+              <button onclick="openProductModal('mtb-1', '360')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-blaze border border-white/15 hover:border-blaze text-xs font-bold text-white transition-all">
+                360° &amp; Specs &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       360° INTERACTIVE STUDIO, HOTSPOTS & VIDEO SHOWCASE
+       ========================================================= -->
+  <section id="showcase-360" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/10">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-blaze">360° Interactive Showroom &amp; Video</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-1">Spin, Inspect &amp; Watch In Action</h2>
+      </div>
+      <!-- Showcase Mode Tabs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="sc-tab-360" onclick="switchShowcaseMode('360')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blaze text-white shadow-lg shadow-blaze/25 transition-all">
+          🔄 360° Spin View
+        </button>
+        <button id="sc-tab-hotspots" onclick="switchShowcaseMode('hotspots')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all">
+          📍 Photo Hotspots
+        </button>
+        <button id="sc-tab-video" onclick="switchShowcaseMode('video')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all">
+          ▶ Action Video
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left Main Media Stage (8 Cols) -->
+      <div class="lg:col-span-8 relative rounded-3xl bg-charcoal border border-white/10 overflow-hidden min-h-[340px] sm:min-h-[400px] flex flex-col">
+
+        <!-- MODE A: INTERACTIVE 360° DRAG-TO-SPIN STAGE -->
+        <div id="showcase-stage-360" class="relative flex-1 flex flex-col">
+          <div class="absolute top-4 left-4 z-10 flex items-center gap-2 pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-blaze/40 text-blaze text-[10px] font-bold uppercase tracking-wider">
+              DRAG LEFT / RIGHT TO SPIN 360°
+            </span>
+            <span id="flagship-angle-badge" class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 text-white text-[10px] font-mono font-bold">
+              0°
+            </span>
+          </div>
+
+          <!-- 3D / 360° Canvas Container -->
+          <div id="flagship-360-container" class="w-full flex-1 min-h-[300px] sm:min-h-[340px] cursor-grab active:cursor-grabbing select-none relative"></div>
+
+          <!-- 360° Bottom Controls Bar -->
+          <div class="px-4 py-3 bg-obsidian/90 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-neutral-400 font-semibold">Frame Color:</span>
+              <button onclick="setFlagship360Color('#FF5A1F', this)" class="w-5 h-5 rounded-full bg-[#FF5A1F] ring-2 ring-white transition-transform hover:scale-110" title="Blaze Orange"></button>
+              <button onclick="setFlagship360Color('#25D366', this)" class="w-5 h-5 rounded-full bg-[#25D366] ring-1 ring-white/30 transition-transform hover:scale-110" title="Neon Lime"></button>
+              <button onclick="setFlagship360Color('#38BDF8', this)" class="w-5 h-5 rounded-full bg-[#38BDF8] ring-1 ring-white/30 transition-transform hover:scale-110" title="Electric Blue"></button>
+              <button onclick="setFlagship360Color('#EF4444', this)" class="w-5 h-5 rounded-full bg-[#EF4444] ring-1 ring-white/30 transition-transform hover:scale-110" title="Crimson Red"></button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="flagship-360-slider" type="range" min="0" max="360" value="25" oninput="scrubFlagship360(this.value)" class="w-24 sm:w-32 accent-[#FF5A1F] cursor-pointer" aria-label="360 degree rotation slider" />
+              <button id="btn-flagship-autospin" onclick="toggleFlagshipAutoSpin()" class="px-3 py-1.5 rounded-lg bg-blaze/15 hover:bg-blaze border border-blaze/40 text-blaze hover:text-white text-[11px] font-bold transition-colors">
+                ⏸ Auto-Spin
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: HIGH-RES PHOTO WITH INTERACTIVE HOTSPOTS -->
+        <div id="showcase-stage-hotspots" class="hidden relative flex-1 min-h-[340px] sm:min-h-[400px] bg-obsidian">
+          <img
+            src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1200&q=85"
+            alt="Raptor Pro Trail Mountain Bike Studio View"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x700/14141A/FF5A1F?text=Raptor+Pro+Trail+29T';"
+            class="w-full h-full object-cover opacity-90"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/30 pointer-events-none"></div>
+
+          <!-- Hotspot 1: Suspension Fork -->
+          <button onclick="selectHotspot('suspension')" style="top: 42%; left: 66%;" class="absolute -translate-x-1/2 -translate-y-1/2 group" title="Air Suspension Fork">
+            <span class="hotspot-ring absolute inset-0 rounded-full bg-blaze"></span>
+            <span class="relative w-8 h-8 rounded-full bg-blaze text-white font-bold text-sm flex items-center justify-center shadow-lg border-2 border-white">+</span>
+          </button>
+
+          <!-- Hotspot 2: Hydraulic Disc Brakes -->
+          <button onclick="selectHotspot('brakes')" style="top: 66%; left: 74%;" class="absolute -translate-x-1/2 -translate-y-1/2 group" title="Hydraulic Disc Brakes">
+            <span class="hotspot-ring absolute inset-0 rounded-full bg-blaze"></span>
+            <span class="relative w-8 h-8 rounded-full bg-blaze text-white font-bold text-sm flex items-center justify-center shadow-lg border-2 border-white">+</span>
+          </button>
+
+          <!-- Hotspot 3: Drivetrain -->
+          <button onclick="selectHotspot('gears')" style="top: 67%; left: 46%;" class="absolute -translate-x-1/2 -translate-y-1/2 group" title="21-Speed Shimano Drivetrain">
+            <span class="hotspot-ring absolute inset-0 rounded-full bg-blaze"></span>
+            <span class="relative w-8 h-8 rounded-full bg-blaze text-white font-bold text-sm flex items-center justify-center shadow-lg border-2 border-white">+</span>
+          </button>
+
+          <div class="absolute bottom-4 left-4 px-3 py-1.5 rounded-xl bg-obsidian/85 backdrop-blur-md border border-white/15 text-xs text-neutral-200">
+            Tap any glowing <strong class="text-blaze">+</strong> pin to inspect specs &amp; close-up video
+          </div>
+        </div>
+
+        <!-- MODE C: FULL ACTION VIDEO PLAYER -->
+        <div id="showcase-stage-video" class="hidden relative flex-1 min-h-[340px] sm:min-h-[400px] bg-black flex items-center justify-center">
+          <video
+            id="flagship-action-video"
+            controls
+            playsinline
+            poster="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=85"
+            class="w-full h-full object-cover max-h-[420px]"
+          >
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-cyclist-riding-a-mountain-bike-through-a-forest-42264-large.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <!-- Right Hotspot Spec & Mini Video Preview Card (4 Cols) -->
+      <div class="lg:col-span-4 rounded-3xl bg-charcoal border border-blaze/30 p-6 flex flex-col justify-between space-y-4 shadow-xl">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="hs-tag" class="px-2.5 py-1 rounded-full bg-blaze/15 text-blaze text-[10px] font-bold uppercase tracking-wider">SUSPENSION TEST</span>
+            <span class="text-[11px] text-neutral-400 font-mono">HD CLIP PREVIEW</span>
+          </div>
+
+          <!-- Mini Looping Feature Video Clip -->
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-obsidian aspect-video relative">
+            <video
+              id="hs-mini-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=600&q=80"
+              class="w-full h-full object-cover"
+            >
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-cyclist-riding-a-mountain-bike-through-a-forest-42264-large.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-obsidian/80 text-[10px] font-mono text-white">LIVE CLIP</div>
+          </div>
+
+          <h3 id="hs-title" class="font-display text-2xl font-bold uppercase text-white">120mm Air Suspension Fork</h3>
+          <p id="hs-desc" class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            Absorbs heavy trail impacts with hydraulic lockout for smooth uphill climbs and city roads.
+          </p>
+          <div id="hs-bullets" class="space-y-2 pt-1"></div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 space-y-2.5">
+          <div class="flex gap-2">
+            <button onclick="selectHotspot('suspension'); switchShowcaseMode('hotspots')" class="flex-1 py-2 rounded-lg bg-obsidian hover:bg-blaze/20 border border-white/10 hover:border-blaze/50 text-[11px] font-semibold text-neutral-200 transition-colors">Fork</button>
+            <button onclick="selectHotspot('brakes'); switchShowcaseMode('hotspots')" class="flex-1 py-2 rounded-lg bg-obsidian hover:bg-blaze/20 border border-white/10 hover:border-blaze/50 text-[11px] font-semibold text-neutral-200 transition-colors">Brakes</button>
+            <button onclick="selectHotspot('gears'); switchShowcaseMode('hotspots')" class="flex-1 py-2 rounded-lg bg-obsidian hover:bg-blaze/20 border border-white/10 hover:border-blaze/50 text-[11px] font-semibold text-neutral-200 transition-colors">Gears</button>
+          </div>
+          <button onclick="addToQuery('mtb-1', this); openDrawer();" class="w-full py-2.5 rounded-xl bg-blaze hover:bg-blazeHover text-white font-bold text-xs shadow-lg shadow-blaze/20 transition-all">
+            + Add Flagship MTB to Query (₹44,999)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN CATALOG (CYCLES & ACCESSORIES)
+       ========================================================= -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-blaze">Showroom Inventory</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-1">Explore Cycles &amp; Gear</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminModal('add')" class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-xs font-bold transition-all">
+          + Add / Edit Prices
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="category-tabs" class="flex flex-wrap gap-2 mb-4">
+      <button data-cat="all" onclick="selectCategory('all')" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">All Products</button>
+      <button data-cat="mtb" onclick="selectCategory('mtb')" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">Mountain Bikes</button>
+      <button data-cat="road" onclick="selectCategory('road')" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">Road Cycles</button>
+      <button data-cat="ebike" onclick="selectCategory('ebike')" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">Electric Cycles (E-Bikes)</button>
+      <button data-cat="kids" onclick="selectCategory('kids')" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">Kids &amp; Junior</button>
+      <button data-cat="accessories" onclick="selectCategory('accessories')" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">Accessories &amp; Gear</button>
+    </div>
+
+    <!-- Optional Sub-filters (Kids Age / E-Bike Range / Accessory Type) -->
+    <div id="subfilter-bar" class="hidden flex-wrap gap-2 mb-6"></div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- =========================================================
+       DEDICATED ACCESSORIES & RIDER ESSENTIALS SECTION
+       ========================================================= -->
+  <section id="accessories-section" class="bg-charcoal/50 border-y border-white/10 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-blaze/15 border border-blaze/40 text-blaze text-[10px] font-bold uppercase tracking-wider">GENUINE STORE GEAR</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-2">Accessories &amp; Rider Essentials</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+          Add helmets, locks, LED lights, or pumps to your cycle order—orders above <strong class="text-white">₹15,000</strong> unlock <strong class="text-whatsapp">FREE Local Delivery</strong>!
+        </p>
+      </div>
+
+      <div id="accessories-highlight-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CUSTOM CYCLE PHOTO ON WHATSAPP BANNER
+       ========================================================= -->
+  <section id="custom-order" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="rounded-3xl bg-gradient-to-r from-charcoal via-charcoal to-whatsapp/15 border border-whatsapp/35 p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
+      <div class="flex items-start gap-4 max-w-2xl">
+        <div class="w-14 h-14 rounded-2xl bg-whatsapp/15 border border-whatsapp/40 text-whatsapp flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Looking For a Specific Cycle or Color?</h3>
+          <p class="text-xs sm:text-sm text-neutral-300 mt-1.5 leading-relaxed">
+            Can't find the exact model on our website? Send us a screenshot or photo directly on WhatsApp—our team at <strong class="text-white">Dutta Cycle &amp; Sons</strong> will check stock, arrange it for you, and share your digital bill!
+          </p>
+        </div>
+      </div>
+
+      <button
+        onclick="openPhotoWhatsApp()"
+        class="w-full lg:w-auto px-6 py-4 rounded-2xl bg-whatsapp hover:bg-whatsappHover text-obsidian font-extrabold text-sm shadow-xl shadow-whatsapp/25 transition-all active:scale-95 shrink-0"
+      >
+        📷 Send Photo on WhatsApp &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TRACK YOUR CYCLE ORDER BANNER
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="rounded-3xl bg-charcoal border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-blaze">Live Workshop &amp; Dispatch Status</span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-1">Track Your Cycle Order</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 mt-1">Check workshop assembly, Bank EMI approval, dispatch driver details, and view your Digital GST Invoice.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+        <button onclick="openTrackModal('DCS-2026-1042')" class="flex-1 md:flex-none px-5 py-3 rounded-xl bg-blaze hover:bg-blazeHover text-white font-bold text-sm shadow-lg shadow-blaze/25 transition-all">
+          Track Live Order &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-charcoal border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+      <div>
+        <span class="font-brand font-bold text-white tracking-wider">DUTTA CYCLE &amp; SONS</span> • ESTD. 1982 • Premium Cycles, E-Bikes &amp; Service Workshop
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>WhatsApp Billing &amp; Digital GST Invoices</span>
+        <span class="text-blaze font-semibold">Bank EMI Partner Store</span>
+        <button onclick="openAdminModal('manage')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-amber-300 font-semibold transition-colors">
+          ⚙ Store Admin Panel
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OUT "QUERY & PAY" DRAWER
+       ========================================================= -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
+  <aside id="query-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-charcoal border-b border-white/10 flex items-center justify-between shrink-0">
+      <div>
+        <h3 class="font-display text-xl font-bold uppercase text-white leading-none">Your Query &amp; Pay List</h3>
+        <p class="text-[11px] text-neutral-400 mt-1">Direct UPI Scanner • Partner Bank EMI • WhatsApp Bill</p>
+      </div>
+      <button onclick="closeDrawer()" aria-label="Close Drawer" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white">✕</button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Selected Items -->
+      <div id="drawer-items-list" class="space-y-3"></div>
+
+      <!-- 1-Click Accessory Upsell Bar -->
+      <div class="p-3.5 rounded-2xl bg-charcoal border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blaze">Complete Your Ride</span>
+          <span class="text-[10px] text-neutral-400">1-Tap Add</span>
+        </div>
+        <div id="drawer-upsell-list" class="flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Fulfillment Selector: Store Pickup vs Home Delivery -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-neutral-300">1. Choose Fulfillment</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-fulfill-pickup" onclick="setFulfillment('pickup')" class="p-3 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold text-white">Store Pickup</div>
+            <div class="text-[11px] text-whatsapp font-semibold mt-0.5">₹0 Online Advance</div>
+          </button>
+          <button id="btn-fulfill-delivery" onclick="setFulfillment('delivery')" class="p-3 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold text-white">Home Delivery</div>
+            <div class="text-[11px] text-blaze font-semibold mt-0.5">Prepaid Before Dispatch</div>
+          </button>
+        </div>
+
+        <!-- Delivery Zone + PIN Code (Visible only when Home Delivery selected) -->
+        <div id="delivery-options-box" class="hidden p-3.5 rounded-2xl bg-charcoal border border-white/10 space-y-3">
+          <div>
+            <label for="delivery-zone-select" class="block text-[11px] font-semibold text-neutral-300 mb-1">Delivery Distance Zone</label>
+            <select id="delivery-zone-select" onchange="updateDrawerUI()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-white focus:border-blaze focus:outline-none">
+              <option value="local">Within 5 km (Local — ₹150, FREE above ₹15,000)</option>
+              <option value="mid">5 km – 15 km (City Limits — ₹300)</option>
+              <option value="far">15 km – 30 km (Extended — ₹500)</option>
+              <option value="outstation">Outstation / Box-Packed (Confirm on WhatsApp)</option>
+            </select>
+          </div>
+          <div>
+            <label for="delivery-pin-input" class="block text-[11px] font-semibold text-neutral-300 mb-1">Delivery Area / 6-Digit PIN Code</label>
+            <input id="delivery-pin-input" type="text" placeholder="e.g., Siliguri 734001" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-white placeholder-neutral-500 focus:border-blaze focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Mode Selector: Full UPI Scanner vs Bank/Card EMI -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-neutral-300">2. Payment Preference</span>
+          <span id="emi-eligibility-tag" class="text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-pay-full" onclick="setPaymentMode('full')" class="p-3 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold text-white">Full Payment</div>
+            <div class="text-[11px] text-neutral-400 mt-0.5">Direct UPI QR Scanner</div>
+          </button>
+          <button id="btn-pay-emi" onclick="setPaymentMode('emi')" class="p-3 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold text-white">Bank / Card EMI</div>
+            <div class="text-[11px] text-blaze mt-0.5">Above ₹6,000 Orders</div>
+          </button>
+        </div>
+
+        <!-- DIRECT UPI SCANNER PANEL -->
+        <div id="upi-scanner-panel" class="p-4 rounded-2xl bg-charcoal border border-white/15 space-y-3 text-center">
+          <div class="flex items-center justify-between text-left">
+            <div>
+              <div class="text-xs font-bold text-white">Dutta Cycle &amp; Sons — Direct UPI</div>
+              <div class="text-[11px] text-neutral-400">Scan with GPay, PhonePe, Paytm or BHIM</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-neutral-400 uppercase">Amount</div>
+              <div id="qr-live-amount" class="font-display text-lg font-bold text-blaze">₹0</div>
+            </div>
+          </div>
+
+          <div class="inline-block p-3 rounded-2xl bg-white shadow-lg">
+            <canvas id="upi-qr-canvas" width="168" height="168" class="block rounded-lg"></canvas>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-obsidian border border-white/10">
+            <span class="text-xs font-mono text-neutral-200">duttacycle@upi</span>
+            <button onclick="copyUpiId()" class="px-2.5 py-1 rounded-lg bg-blaze/15 hover:bg-blaze text-blaze hover:text-white text-[11px] font-bold transition-colors">
+              Copy UPI
+            </button>
+          </div>
+
+          <p id="upi-policy-note" class="text-[11px] text-neutral-400 leading-relaxed"></p>
+        </div>
+
+        <!-- BANK & CARD EMI CONFIGURATOR PANEL -->
+        <div id="emi-config-panel" class="hidden p-4 rounded-2xl bg-charcoal border border-blaze/40 space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Card / EMI Type</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setEmiCardType('Credit Card EMI')" data-card="Credit Card EMI" class="emi-card-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all">Credit Card</button>
+              <button onclick="setEmiCardType('Debit Card EMI')" data-card="Debit Card EMI" class="emi-card-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all">Debit Card</button>
+              <button onclick="setEmiCardType('Store Partner Bank EMI')" data-card="Store Partner Bank EMI" class="emi-card-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all">Partner Bank</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="emi-bank-select" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Select Bank / Finance Partner</label>
+            <select id="emi-bank-select" onchange="updateDrawerUI()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-white focus:border-blaze focus:outline-none">
+              <option value="HDFC Bank">HDFC Bank (Store Tie-Up)</option>
+              <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+              <option value="ICICI Bank">ICICI Bank</option>
+              <option value="Axis Bank">Axis Bank</option>
+              <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+              <option value="Bank of Baroda">Bank of Baroda</option>
+              <option value="Bajaj Finserv / Store EMI">Bajaj Finserv / Store Partner</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Choose EMI Tenure</label>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button onclick="setEmiTenure(3)" data-tenure="3" class="emi-tenure-btn py-2 rounded-lg text-xs font-bold border transition-all">3 Mo</button>
+              <button onclick="setEmiTenure(6)" data-tenure="6" class="emi-tenure-btn py-2 rounded-lg text-xs font-bold border transition-all">6 Mo</button>
+              <button onclick="setEmiTenure(9)" data-tenure="9" class="emi-tenure-btn py-2 rounded-lg text-xs font-bold border transition-all">9 Mo</button>
+              <button onclick="setEmiTenure(12)" data-tenure="12" class="emi-tenure-btn py-2 rounded-lg text-xs font-bold border transition-all">12 Mo</button>
+            </div>
+          </div>
+
+          <!-- Live EMI Breakdown -->
+          <div class="p-3 rounded-xl bg-obsidian border border-white/10 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-neutral-400">Est. Monthly EMI</span>
+              <span id="emi-monthly-val" class="font-display text-lg font-bold text-blaze">₹0/mo</span>
+            </div>
+            <div class="flex justify-between text-[11px]">
+              <span class="text-neutral-400">Interest Rate &amp; Cost</span>
+              <span id="emi-interest-val" class="text-neutral-200 font-semibold">0% (No-Cost)</span>
+            </div>
+            <div class="flex justify-between text-[11px]">
+              <span class="text-neutral-400">Total EMI Payable</span>
+              <span id="emi-total-val" class="text-white font-bold">₹0</span>
+            </div>
+          </div>
+
+          <p id="emi-approval-note" class="text-[11px] text-neutral-300 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Price Summary -->
+      <div class="p-4 rounded-2xl bg-charcoal border border-white/10 space-y-2 text-xs">
+        <div class="flex justify-between text-neutral-300">
+          <span>Items Subtotal</span>
+          <span id="summary-subtotal" class="font-semibold text-white">₹0</span>
+        </div>
+        <div class="flex justify-between text-neutral-300">
+          <span>Delivery Charge</span>
+          <span id="summary-delivery" class="font-semibold text-whatsapp">₹0 (Free)</span>
+        </div>
+        <div class="pt-2 border-t border-white/10 flex justify-between items-center">
+          <span class="font-bold text-sm text-white">Estimated Grand Total</span>
+          <span id="summary-grand-total" class="font-display text-2xl font-bold text-blaze">₹0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer CTA -->
+    <div class="p-4 bg-charcoal border-t border-white/10 space-y-2 shrink-0">
+      <button
+        onclick="sendCartToWhatsApp()"
+        class="w-full py-3.5 px-5 rounded-xl bg-whatsapp hover:bg-whatsappHover text-obsidian font-extrabold text-sm shadow-lg shadow-whatsapp/25 transition-all active:scale-95"
+      >
+        Send Query &amp; Generate Bill on WhatsApp &rarr;
+      </button>
+      <button
+        onclick="closeDrawer(); openTrackModal();"
+        class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 text-xs font-semibold transition-colors"
+      >
+        Already Ordered? Track Your Cycle &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       TRACK YOUR ORDER MODAL
+       ========================================================= -->
+  <div id="track-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[92vh] rounded-3xl bg-obsidian border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-charcoal border-b border-white/10 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-display text-xl font-bold uppercase text-white">Track Your Cycle Order</h3>
+          <p class="text-[11px] text-neutral-400">Live workshop, Bank EMI, dispatch &amp; GST invoice status</p>
+        </div>
+        <button onclick="closeTrackModal()" aria-label="Close Track Modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Search Input -->
+        <div class="flex gap-2">
+          <input
+            id="track-order-input"
+            type="text"
+            placeholder="Enter Order ID (e.g., DCS-2026-1042)"
+            onkeydown="if(event.key==='Enter') searchTrackOrder()"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-blaze focus:outline-none"
+          />
+          <button onclick="searchTrackOrder()" class="px-5 py-2.5 rounded-xl bg-blaze hover:bg-blazeHover text-white font-bold text-sm transition-all">
+            Track
+          </button>
+        </div>
+
+        <!-- Demo Order Chips -->
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-neutral-400 font-semibold">Quick Demo Orders (Tap to Inspect):</div>
+          <div id="track-demo-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Track Result Container -->
+        <div id="track-result-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CYCLE / PRODUCT DETAIL VIEW MODAL
+       ========================================================= -->
+  <div id="product-detail-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl bg-obsidian border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-charcoal border-b border-white/10 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="pd-category-pill" class="px-2.5 py-1 rounded-full bg-blaze/15 border border-blaze/40 text-blaze text-[10px] font-bold uppercase tracking-wider shrink-0">MTB</span>
+          <h3 id="pd-modal-title" class="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-white truncate">Cycle Name</h3>
+        </div>
+        <button onclick="closeProductModal()" aria-label="Close Product Detail" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white shrink-0">✕</button>
+      </div>
+
+      <div id="pd-modal-body" class="flex-1 overflow-y-auto p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STORE ADMIN / INVENTORY & PRICE MANAGER MODAL
+       ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-[68] hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-4xl max-h-[92vh] rounded-3xl bg-obsidian border border-amber-400/30 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Admin Header -->
+      <div class="px-5 py-4 bg-charcoal border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold uppercase tracking-wide text-white leading-none">Store Inventory &amp; Price Manager</h3>
+            <p class="text-[11px] text-neutral-400 mt-0.5">Add new cycles, edit specs, or adjust prices up &amp; down instantly</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-reset-catalog"
+            onclick="handleResetCatalogClick()"
+            class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-[11px] font-semibold text-neutral-300 hover:text-red-300 transition-colors"
+          >
+            Reset Defaults
+          </button>
+          <button onclick="closeAdminModal()" aria-label="Close Admin Panel" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white">✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Mode Tabs -->
+      <div class="px-5 py-3 bg-obsidian border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <button
+            id="admin-tab-manage"
+            onclick="switchAdminTab('manage')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-obsidian shadow transition-all"
+          >
+            Manage Products &amp; Prices (<span id="admin-total-count">0</span>)
+          </button>
+          <button
+            id="admin-tab-add"
+            onclick="switchAdminTab('add')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all"
+          >
+            + Add New Product
+          </button>
+        </div>
+        <span class="text-[11px] text-whatsapp font-medium">● Auto-saved in browser</span>
+      </div>
+
+      <!-- Admin Scrollable Content -->
+      <div class="flex-1 overflow-y-auto p-5">
+        <!-- TAB 1: MANAGE EXISTING PRODUCTS & QUICK PRICE UP/DOWN -->
+        <div id="admin-pane-manage" class="space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="admin-search-input"
+              type="text"
+              placeholder="Search cycles or accessories by name..."
+              oninput="renderAdminList()"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+            />
+            <select
+              id="admin-cat-filter"
+              onchange="renderAdminList()"
+              class="px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-xs sm:text-sm text-white focus:border-amber-400 focus:outline-none"
+            >
+              <option value="all">All Categories</option>
+              <option value="mtb">Mountain Bikes</option>
+              <option value="road">Road Cycles</option>
+              <option value="ebike">Electric Cycles</option>
+              <option value="kids">Kids &amp; Junior</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+
+          <div id="admin-product-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: ADD OR EDIT PRODUCT FORM -->
+        <form id="admin-pane-add" onsubmit="saveAdminProduct(event)" class="hidden space-y-4 max-w-2xl mx-auto">
+          <input type="hidden" id="form-prod-id" value="" />
+
+          <div class="flex items-center justify-between">
+            <h4 id="admin-form-heading" class="font-display text-xl font-bold uppercase text-white">Add New Cycle / Accessory</h4>
+            <button type="button" onclick="resetAdminForm()" class="text-xs text-neutral-400 hover:text-white underline">Clear Form</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="form-prod-name" class="block text-xs font-semibold text-neutral-300 mb-1.5">Product Name *</label>
+              <input
+                id="form-prod-name"
+                type="text"
+                required
+                placeholder="e.g., Raptor Pro Trail 29T"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="form-prod-cat" class="block text-xs font-semibold text-neutral-300 mb-1.5">Category *</label>
+              <select
+                id="form-prod-cat"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none"
+              >
+                <option value="mtb">Mountain Bike (MTB)</option>
+                <option value="road">Road Cycle</option>
+                <option value="ebike">Electric Cycle (E-Bike)</option>
+                <option value="kids">Kids &amp; Junior</option>
+                <option value="accessories">Accessory &amp; Gear</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="form-prod-price" class="block text-xs font-semibold text-neutral-300 mb-1.5">Price (INR ₹) *</label>
+              <input
+                id="form-prod-price"
+                type="number"
+                min="1"
+                required
+                placeholder="e.g., 14999"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="form-prod-badge" class="block text-xs font-semibold text-neutral-300 mb-1.5">Tag / Badge</label>
+              <input
+                id="form-prod-badge"
+                type="text"
+                placeholder="e.g., Best Seller, New Arrival"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="form-prod-accent" class="block text-xs font-semibold text-neutral-300 mb-1.5">Accent Color</label>
+              <select
+                id="form-prod-accent"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none"
+              >
+                <option value="#FF5A1F">Blaze Orange</option>
+                <option value="#25D366">Neon Green</option>
+                <option value="#38BDF8">Electric Blue</option>
+                <option value="#EF4444">Crimson Red</option>
+                <option value="#F59E0B">Amber Gold</option>
+                <option value="#A855F7">Hyper Purple</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="form-prod-specs" class="block text-xs font-semibold text-neutral-300 mb-1.5">Key Specs (comma-separated)</label>
+              <input
+                id="form-prod-specs"
+                type="text"
+                placeholder="e.g., 21-Speed Shimano, Hydraulic Disc, Alloy Frame"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="form-prod-desc" class="block text-xs font-semibold text-neutral-300 mb-1.5">Short Description (Optional)</label>
+              <textarea
+                id="form-prod-desc"
+                rows="2"
+                placeholder="Write a brief overview for the cycle detail popup..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="form-prod-image" class="block text-xs font-semibold text-neutral-300 mb-1.5">Main Photo URL (Optional — leave blank for Studio Vector)</label>
+              <input
+                id="form-prod-image"
+                type="url"
+                placeholder="https://example.com/my-cycle-photo.jpg"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="form-prod-gallery" class="block text-xs font-semibold text-neutral-300 mb-1.5">Extra / 360° Angle Photo URLs (Optional — comma-separated)</label>
+              <input
+                id="form-prod-gallery"
+                type="text"
+                placeholder="https://example.com/angle-1.jpg, https://example.com/angle-2.jpg"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="form-prod-video" class="block text-xs font-semibold text-neutral-300 mb-1.5">Product Showcase Video URL (.mp4, Optional)</label>
+              <input
+                id="form-prod-video"
+                type="url"
+                placeholder="https://example.com/cycle-demo-video.mp4"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="submit"
+              id="btn-save-product"
+              class="flex-1 py-3 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian font-bold text-sm shadow-lg transition-all active:scale-95"
+            >
+              Save Product to Storefront
+            </button>
+            <button
+              type="button"
+              onclick="switchAdminTab('manage')"
+              class="py-3 px-5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 font-semibold text-sm transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WHATSAPP MESSAGE PREVIEW & LAUNCH MODAL
+       ========================================================= -->
+  <div id="wa-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-obsidian border border-whatsapp/40 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-charcoal border-b border-white/10 flex items-center justify-between">
+        <h3 id="wa-modal-title" class="font-display text-lg font-bold uppercase text-white">WhatsApp Query Ready</h3>
+        <button onclick="closeWaModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="wa-generated-track-banner" class="hidden p-3 rounded-xl bg-blaze/15 border border-blaze/40 flex items-center justify-between gap-2">
+          <div class="text-xs text-white">
+            Live Tracking ID: <strong id="wa-generated-track-id" class="font-mono text-blaze"></strong>
+          </div>
+          <button onclick="trackNewlyCreatedOrder()" class="px-2.5 py-1 rounded-lg bg-blaze text-white text-[11px] font-bold">Track Now</button>
+        </div>
+        <pre id="wa-modal-preview" class="whitespace-pre-wrap font-sans text-xs text-neutral-200 bg-charcoal border border-white/10 rounded-2xl p-4 max-h-64 overflow-y-auto"></pre>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a id="wa-launch-link" href="#" target="_blank" rel="noopener" class="flex-1 text-center py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsappHover text-obsidian font-extrabold text-sm transition-all">
+            Open WhatsApp &amp; Send &rarr;
+          </a>
+          <button onclick="copyWaMessage()" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-neutral-200 font-semibold text-xs">
+            Copy Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. STORE CONFIGURATION & DEFAULT PRODUCT CATALOG
+    // ---------------------------------------------------------
+    const STORE_WHATSAPP = "919800000000";
+    const STORE_UPI_ID = "duttacycle@upi";
+    const EMI_THRESHOLD = 6000;
+    const STORAGE_KEY = "dutta_cycle_sons_products_v2";
+    const DEFAULT_CYCLE_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-cyclist-riding-a-mountain-bike-through-a-forest-42264-large.mp4";
+    const ROAD_CYCLE_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-cyclist-riding-on-a-road-surrounded-by-trees-42266-large.mp4";
+
+    const DEFAULT_PRODUCTS = [
+      // MOUNTAIN BIKES
+      {
+        id: "mtb-1",
+        name: "Raptor Pro Trail 29T",
+        category: "mtb",
+        price: 44999,
+        badge: "Flagship MTB",
+        accent: "#FF5A1F",
+        specs: ["21-Speed Shimano", "Hydraulic Disc Brakes", "120mm Air Fork", "Alloy Frame"],
+        style: "mtb",
+        imageUrl: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: DEFAULT_CYCLE_VIDEO
+      },
+      {
+        id: "mtb-2",
+        name: "Summit X-Force 27.5T",
+        category: "mtb",
+        price: 16999,
+        badge: "Best Seller",
+        accent: "#EF4444",
+        specs: ["21-Speed Gears", "Dual Mechanical Disc", "Front Suspension", "27.5\" Knobby Tyres"],
+        style: "mtb",
+        imageUrl: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: DEFAULT_CYCLE_VIDEO
+      },
+      // ROAD CYCLES
+      {
+        id: "road-1",
+        name: "AeroBlade Carbon 700C",
+        category: "road",
+        price: 38999,
+        badge: "Pro Speed",
+        accent: "#38BDF8",
+        specs: ["16-Speed Shimano Claris", "Aero Alloy Frame", "Carbon Fork", "700x28C Slicks"],
+        style: "road",
+        imageUrl: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: ROAD_CYCLE_VIDEO
+      },
+      {
+        id: "road-2",
+        name: "Strider City Hybrid",
+        category: "road",
+        price: 14499,
+        badge: "Daily Fitness",
+        accent: "#F59E0B",
+        specs: ["7-Speed Rapidfire", "Lightweight Frame", "Dual Disc Brakes", "Comfort Saddle"],
+        style: "road",
+        imageUrl: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: ROAD_CYCLE_VIDEO
+      },
+      // ELECTRIC CYCLES
+      {
+        id: "ebike-1",
+        name: "Volt-X Urban 250 E-Bike",
+        category: "ebike",
+        subCategory: "35-50 km Range",
+        price: 28999,
+        badge: "Top E-Commuter",
+        accent: "#25D366",
+        specs: ["45 km Range", "250W Hub Motor", "Removable 36V Battery", "3.5 Hr Charge"],
+        style: "ebike",
+        imageUrl: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: ROAD_CYCLE_VIDEO
+      },
+      {
+        id: "ebike-2",
+        name: "Terrain-E Sport 350",
+        category: "ebike",
+        subCategory: "50-80 km Range",
+        price: 34999,
+        badge: "Best Seller",
+        accent: "#FF5A1F",
+        specs: ["60 km Range", "250W High-Torque Motor", "Hydraulic Discs", "Throttle + Pedal Assist"],
+        style: "ebike",
+        imageUrl: "https://images.unsplash.com/photo-1593764592116-bfb2a97c642a?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1593764592116-bfb2a97c642a?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: DEFAULT_CYCLE_VIDEO
+      },
+      {
+        id: "ebike-3",
+        name: "Apex Pro E-Trek 80",
+        category: "ebike",
+        subCategory: "50-80 km Range",
+        price: 42999,
+        badge: "Extended Range",
+        accent: "#38BDF8",
+        specs: ["80 km Range", "Shimano 7-Speed", "Removable Lithium Pack", "LED LCD Display"],
+        style: "ebike",
+        imageUrl: "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=80"
+        ],
+        videoUrl: ROAD_CYCLE_VIDEO
+      },
+      // KIDS & JUNIOR
+      {
+        id: "kids-1",
+        name: "Raptor Jr 14\" (2-5 Yrs)",
+        category: "kids",
+        subCategory: "2-5 Yrs",
+        price: 5499,
+        badge: "Training Wheels",
+        accent: "#FF5A1F",
+        specs: ["Ages 2–5 Years", "Full Chain Guard", "Training Wheels Incl.", "Soft Safety Grips"],
+        style: "kids",
+        imageUrl: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=80",
+        videoUrl: ROAD_CYCLE_VIDEO
+      },
+      {
+        id: "kids-2",
+        name: "Blaze BMX 16\" (5-8 Yrs)",
+        category: "kids",
+        subCategory: "5-8 Yrs",
+        price: 6899,
+        badge: "Best Seller",
+        accent: "#38BDF8",
+        specs: ["Ages 5–8 Years", "BMX Stunt Frame", "Dual Caliper Brakes", "Mudguards Incl."],
+        style: "kids",
+        imageUrl: "https://images.unsplash.com/photo-1565109644460-2494378b4b4c?auto=format&fit=crop&w=900&q=80",
+        videoUrl: DEFAULT_CYCLE_VIDEO
+      },
+      {
+        id: "kids-3",
+        name: "Trailblazer 20\" Junior MTB",
+        category: "kids",
+        subCategory: "8-12 Yrs",
+        price: 7999,
+        badge: "Junior MTB",
+        accent: "#EF4444",
+        specs: ["Ages 8–12 Years", "Front Suspension", "Dual Disc Brakes", "20\" Fat Grip Tyres"],
+        style: "kids",
+        imageUrl: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=80",
+        videoUrl: DEFAULT_CYCLE_VIDEO
+      },
+      // ACCESSORIES & GEAR
+      {
+        id: "acc-1",
+        name: "Aero-Vent Pro Helmet",
+        category: "accessories",
+        subCategory: "Helmets & Safety",
+        price: 1299,
+        badge: "ISI Certified",
+        accent: "#FF5A1F",
+        specs: ["18 Air Vents", "Dial-Fit Adjuster", "Detachable Visor", "240g Ultralight"],
+        style: "acc-helmet",
+        imageUrl: "https://images.unsplash.com/photo-1557803175-2f8c7a3b42a9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acc-2",
+        name: "Titan Steel U-Lock + Cable",
+        category: "accessories",
+        subCategory: "Locks",
+        price: 899,
+        badge: "Anti-Theft",
+        accent: "#38BDF8",
+        specs: ["14mm Hardened Steel", "2 Laser Keys", "Frame Mount Bracket", "Weatherproof"],
+        style: "acc-lock"
+      },
+      {
+        id: "acc-3",
+        name: "Lumen 600 USB Light Combo",
+        category: "accessories",
+        subCategory: "Lights & Bells",
+        price: 749,
+        badge: "Waterproof",
+        accent: "#F59E0B",
+        specs: ["600 Lumen Front LED", "Red Rear Flasher", "Type-C Rechargeable", "IPX5 Rated"],
+        style: "acc-light"
+      },
+      {
+        id: "acc-4",
+        name: "High-Pressure Floor Pump",
+        category: "accessories",
+        subCategory: "Pumps & Tools",
+        price: 999,
+        badge: "Workshop Grade",
+        accent: "#25D366",
+        specs: ["160 PSI Gauge", "Presta & Schrader Valve", "Steel Barrel", "Ball Needle Incl."],
+        style: "acc-pump"
+      },
+      {
+        id: "acc-5",
+        name: "MTB Quick-Fit Mudguard Set",
+        category: "accessories",
+        subCategory: "Add-ons",
+        price: 549,
+        badge: "All-Weather",
+        accent: "#A855F7",
+        specs: ["Front + Rear Pair", "Fits 26\" to 29\"", "Flexible PP Polymer", "Tool-Free Clamp"],
+        style: "acc-mudguard"
+      },
+      {
+        id: "acc-6",
+        name: "Alloy Bottle Cage + Sipper",
+        category: "accessories",
+        subCategory: "Add-ons",
+        price: 449,
+        badge: "Hydration",
+        accent: "#38BDF8",
+        specs: ["750ml BPA-Free Bottle", "CNC Alloy Cage", "Anti-Rattle Grip", "Bolts Included"],
+        style: "acc-bottle"
+      },
+      {
+        id: "acc-7",
+        name: "Pro Gel Half-Finger Gloves",
+        category: "accessories",
+        subCategory: "Helmets & Safety",
+        price: 499,
+        badge: "Shock Absorb",
+        accent: "#EF4444",
+        specs: ["Silicone Palm Gel", "Breathable Mesh", "Velcro Wrist Strap", "Sweat Wipe Thumb"],
+        style: "acc-gloves"
+      },
+      {
+        id: "acc-8",
+        name: "Alloy Rear Carrier Rack",
+        category: "accessories",
+        subCategory: "Add-ons",
+        price: 1199,
+        badge: "25 kg Load",
+        accent: "#F59E0B",
+        specs: ["6061 Aluminum Alloy", "Disc & V-Brake Fit", "Rear Reflector Mount", "Bungee Strap Incl."],
+        style: "acc-rack"
+      }
+    ];
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(PRODUCTS));
+      } catch (e) {}
+    }
+
+    let PRODUCTS = loadProducts();
+
+    const HOTSPOTS = {
+      suspension: {
+        tag: "SUSPENSION TEST",
+        title: "120mm Air Suspension Fork",
+        desc: "Absorbs heavy trail shocks with a thumb-operated hydraulic lockout switch for effortless hill climbs and city cruising.",
+        bullets: ["120mm Plush Travel", "Hydraulic Lockout Switch", "Alloy Crown & Stanchions"]
+      },
+      brakes: {
+        tag: "BRAKING POWER",
+        title: "Dual Hydraulic Disc Brakes",
+        desc: "160mm ventilated steel rotors with mineral-oil calipers deliver crisp, one-finger stopping power even in monsoon rain.",
+        bullets: ["160mm Ventilated Rotors", "All-Weather Stopping Grip", "Low Maintenance Pads"]
+      },
+      gears: {
+        tag: "PRECISION SHIFTING",
+        title: "21-Speed Shimano Drivetrain",
+        desc: "Genuine Shimano Tourney derailleurs paired with rapid-fire trigger shifters give silky gear transitions on any slope.",
+        bullets: ["3x7 Shimano Speeds", "Index Trigger Shifters", "Sealed Bottom Bracket"]
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 2. APPLICATION STATE & DEMO TRACKING ORDERS
+    // ---------------------------------------------------------
+    const state = {
+      activeCategory: "all",
+      activeSubFilter: "All",
+      cart: [
+        { id: "ebike-1", qty: 1 },
+        { id: "acc-1", qty: 1 }
+      ],
+      fulfillment: "delivery", // 'pickup' | 'delivery'
+      paymentMode: "full",     // 'full' | 'emi'
+      emiCardType: "Credit Card EMI",
+      emiTenure: 6,
+      lastGeneratedOrderId: null,
+      lastWaText: ""
+    };
+
+    const TRACK_ORDERS = {
+      "DCS-2026-1042": {
+        id: "DCS-2026-1042",
+        customer: "Rahul Sharma",
+        items: ["Volt-X Urban 250 E-Bike (₹28,999)", "Aero-Vent Pro Helmet (₹1,299)"],
+        subtotal: 30298,
+        deliveryCharge: 0,
+        total: 30298,
+        paymentBadge: "PAID VIA DIRECT UPI",
+        fulfillment: "Home Delivery — Siliguri 734001",
+        frameNo: "DCS-VX250-88412",
+        stepIndex: 3, // 0..4
+        eta: "Arriving Today by 5:30 PM • Rider: Vikram (+91 98320-XXXXX)",
+        steps: [
+          { label: "Order Confirmed on WhatsApp", time: "Yesterday, 11:15 AM" },
+          { label: "UPI Payment Verified & GST Bill Issued", time: "Yesterday, 11:28 AM" },
+          { label: "Workshop Assembly & 24-Point Safety Check", time: "Today, 10:00 AM" },
+          { label: "Out for Ready-to-Ride Home Delivery", time: "Today, 2:45 PM" },
+          { label: "Delivered to Customer", time: "Expected 5:30 PM" }
+        ]
+      },
+      "DCS-2026-1088": {
+        id: "DCS-2026-1088",
+        customer: "Ananya Roy",
+        items: ["Raptor Pro Trail 29T (₹44,999)"],
+        subtotal: 44999,
+        deliveryCharge: 300,
+        total: 45299,
+        paymentBadge: "HDFC BANK EMI (6 MO) APPROVED",
+        fulfillment: "Home Delivery — 5–15 km Zone",
+        frameNo: "DCS-RPT29-99201",
+        stepIndex: 2,
+        eta: "Scheduled for Dispatch Tomorrow 11:00 AM",
+        steps: [
+          { label: "Order & EMI Query Received", time: "Today, 9:40 AM" },
+          { label: "HDFC Bank EMI Delivery Order Approved", time: "Today, 12:10 PM" },
+          { label: "Workshop Tuning & Brake Calibration", time: "In Progress Now" },
+          { label: "Out for Ready-to-Ride Delivery", time: "Pending" },
+          { label: "Delivered to Customer", time: "Pending" }
+        ]
+      },
+      "DCS-2026-1095": {
+        id: "DCS-2026-1095",
+        customer: "Sandeep Das",
+        items: ["Trailblazer 20\" Junior MTB (₹7,999)", "Titan Steel U-Lock (₹899)"],
+        subtotal: 8898,
+        deliveryCharge: 0,
+        total: 8898,
+        paymentBadge: "STORE PICKUP (₹0 ADVANCE)",
+        fulfillment: "Physical Pickup — Dutta Cycle & Sons Showroom",
+        frameNo: "DCS-TB20-77104",
+        stepIndex: 3,
+        eta: "Ready at Counter #2! Visit anytime 10:00 AM – 8:30 PM",
+        steps: [
+          { label: "Cycle Reserved via Website", time: "Today, 1:05 PM" },
+          { label: "Stock Confirmed on WhatsApp", time: "Today, 1:12 PM" },
+          { label: "Assembled & Polished in Workshop", time: "Today, 2:00 PM" },
+          { label: "Ready for Showroom Pickup & Inspection", time: "Ready Now" },
+          { label: "Picked Up & Paid at Store", time: "Awaiting Visit" }
+        ]
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 3. UTILITIES & VISUAL GENERATORS
+    // ---------------------------------------------------------
+    function formatINR(num) {
+      return "₹" + Math.round(Number(num) || 0).toLocaleString("en-IN");
+    }
+
+    function showToast(message) {
+      const box = document.getElementById("toast-box");
+      const msg = document.getElementById("toast-msg");
+      msg.innerHTML = `<span class="text-blaze">●</span><span>${message}</span>`;
+      box.classList.remove("opacity-0", "translate-y-4");
+      box.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-4");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function calculateEmi(principal, months, annualRate) {
+      if (!annualRate || annualRate <= 0) {
+        return { monthly: principal / months, interest: 0, total: principal };
+      }
+      const r = annualRate / 12 / 100;
+      const factor = Math.pow(1 + r, months);
+      const monthly = (principal * r * factor) / (factor - 1);
+      const total = monthly * months;
+      return { monthly, interest: total - principal, total };
+    }
+
+    function getProductSvg(style, accent) {
+      if (style && style.startsWith("acc-")) {
+        const icons = {
+          "acc-helmet": `<path d="M55 92 C55 48, 110 34, 155 40 C190 44, 212 66, 212 92 Z" fill="#1F1F28" stroke="${accent}" stroke-width="4"/><path d="M85 60 L130 56 M148 58 L185 68" stroke="${accent}" stroke-width="4" stroke-linecap="round"/><path d="M52 92 L216 92" stroke="#E4E4E7" stroke-width="5" stroke-linecap="round"/>`,
+          "acc-lock": `<rect x="88" y="84" width="84" height="30" rx="8" fill="#1F1F28" stroke="${accent}" stroke-width="4"/><path d="M104 84 V56 A26 26 0 0 1 156 56 V84" stroke="#E4E4E7" stroke-width="9" stroke-linecap="round"/><circle cx="130" cy="99" r="5" fill="${accent}"/>`,
+          "acc-light": `<rect x="70" y="54" width="90" height="38" rx="12" fill="#1F1F28" stroke="${accent}" stroke-width="4"/><path d="M164 60 L205 44 V102 L164 86 Z" fill="${accent}" fill-opacity="0.28"/><circle cx="152" cy="73" r="10" fill="${accent}"/>`,
+          "acc-pump": `<line x1="130" y1="32" x2="130" y2="112" stroke="#E4E4E7" stroke-width="10" stroke-linecap="round"/><line x1="95" y1="32" x2="165" y2="32" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><line x1="92" y1="114" x2="168" y2="114" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><circle cx="158" cy="94" r="11" fill="#1F1F28" stroke="${accent}" stroke-width="3"/>`,
+          "acc-mudguard": `<path d="M56 96 Q130 34 206 90" stroke="#1F1F28" stroke-width="14" stroke-linecap="round"/><path d="M56 96 Q130 34 206 90" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>`,
+          "acc-bottle": `<rect x="108" y="46" width="44" height="72" rx="12" fill="#1F1F28" stroke="${accent}" stroke-width="4"/><rect x="118" y="32" width="24" height="14" rx="4" fill="${accent}"/><line x1="108" y1="74" x2="152" y2="74" stroke="#E4E4E7" stroke-width="3"/>`,
+          "acc-gloves": `<rect x="92" y="56" width="76" height="58" rx="16" fill="#1F1F28" stroke="${accent}" stroke-width="4"/><path d="M104 56 V36 M122 56 V32 M140 56 V34 M156 56 V40" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+          "acc-rack": `<path d="M68 58 H194 M84 58 L68 112 M176 58 L192 112 M130 58 L130 112" stroke="#E4E4E7" stroke-width="6" stroke-linecap="round"/><circle cx="196" cy="58" r="6" fill="${accent}"/>`
+        };
+        return `<svg viewBox="0 0 260 140" class="w-full h-28 drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]" fill="none">${icons[style] || icons["acc-helmet"]}</svg>`;
+      }
+
+      const isRoad = style === "road";
+      const isKids = style === "kids";
+      const isEbike = style === "ebike";
+      const wheelR = isKids ? 28 : 34;
+      const tyreW = isRoad ? 5 : 9;
+      const batteryEl = isEbike
+        ? `<line x1="126" y1="78" x2="164" y2="48" stroke="${accent}" stroke-width="11" stroke-linecap="round" />`
+        : "";
+      const dropBar = isRoad
+        ? `<path d="M168 38 H186 C196 38 196 54 184 54" stroke="#E4E4E7" stroke-width="4" stroke-linecap="round"/>`
+        : `<line x1="160" y1="36" x2="180" y2="32" stroke="#E4E4E7" stroke-width="4.5" stroke-linecap="round"/>`;
+      const trainingWheel = isKids
+        ? `<circle cx="42" cy="108" r="10" stroke="#71717A" stroke-width="3" /><line x1="62" y1="88" x2="42" y2="108" stroke="#A1A1AA" stroke-width="3"/>`
+        : "";
+
+      return `<svg viewBox="0 0 260 140" class="w-full h-32 drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]" fill="none">
+        <ellipse cx="130" cy="126" rx="95" ry="7" fill="rgba(0,0,0,0.7)" />
+        <circle cx="62" cy="88" r="${wheelR}" stroke="#1E1E26" stroke-width="${tyreW}" />
+        <circle cx="62" cy="88" r="${wheelR}" stroke="${accent}" stroke-width="1.8" stroke-dasharray="10 18" />
+        <circle cx="62" cy="88" r="5" fill="${accent}" />
+        ${trainingWheel}
+        <circle cx="198" cy="88" r="${wheelR}" stroke="#1E1E26" stroke-width="${tyreW}" />
+        <circle cx="198" cy="88" r="${wheelR}" stroke="${accent}" stroke-width="1.8" stroke-dasharray="10 18" />
+        <circle cx="198" cy="88" r="5" fill="${accent}" />
+        <path d="M62 88 L118 90 L170 42 L100 48 Z" stroke="#27272F" stroke-width="7" stroke-linejoin="round" />
+        <path d="M62 88 L118 90 L170 42 L100 48 Z" stroke="${accent}" stroke-width="2.5" stroke-linejoin="round" />
+        ${batteryEl}
+        <line x1="166" y1="36" x2="198" y2="88" stroke="#D4D4D8" stroke-width="5" stroke-linecap="round" />
+        <line x1="118" y1="90" x2="94" y2="34" stroke="#71717A" stroke-width="4" stroke-linecap="round" />
+        <line x1="82" y1="34" x2="106" y2="34" stroke="${accent}" stroke-width="5" stroke-linecap="round" />
+        ${dropBar}
+        <circle cx="118" cy="90" r="8" fill="#121216" stroke="#A1A1AA" stroke-width="2" />
+      </svg>`;
+    }
+
+    function getProductVisual(item, sizeClass = "h-32") {
+      if (item.imageUrl && item.imageUrl.trim()) {
+        const fallbackUrl = `https://placehold.co/600x360/121216/FF5A1F?text=${encodeURIComponent(item.name)}`;
+        return `<img src="${item.imageUrl.trim()}" alt="${item.name}" loading="lazy" class="w-full ${sizeClass} object-cover rounded-lg" onerror="this.onerror=null;this.src='${fallbackUrl}';" />`;
+      }
+      return getProductSvg(item.style || item.category, item.accent || "#FF5A1F");
+    }
+
+    // ---------------------------------------------------------
+    // 4. HERO, 360° STUDIO ENGINE (THREE.JS) & HOTSPOT LOGIC
+    // ---------------------------------------------------------
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    function toggleHeroMotion() {
+      const bg = document.getElementById("hero-motion-bg");
+      const btn = document.getElementById("hero-motion-btn");
+      const vid = document.getElementById("hero-showcase-video");
+      bg.classList.toggle("hero-paused");
+      const paused = bg.classList.contains("hero-paused");
+      if (vid) {
+        if (paused) vid.pause();
+        else vid.play().catch(() => {});
+      }
+      btn.textContent = paused ? "▶ Play" : "⏸ Pause";
+    }
+
+    function toggleHeroVideoMute() {
+      const vid = document.getElementById("hero-showcase-video");
+      const btn = document.getElementById("hero-mute-btn");
+      if (!vid || !btn) return;
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? "🔇 Muted" : "🔊 Sound On";
+    }
+
+    function switchShowcaseMode(mode) {
+      ["360", "hotspots", "video"].forEach(m => {
+        const stage = document.getElementById(`showcase-stage-${m}`);
+        const tab = document.getElementById(`sc-tab-${m}`);
+        const active = m === mode;
+        if (stage) stage.classList.toggle("hidden", !active);
+        if (tab) {
+          tab.className = active
+            ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blaze text-white shadow-lg shadow-blaze/25 transition-all"
+            : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all";
+        }
+      });
+      const actionVid = document.getElementById("flagship-action-video");
+      if (actionVid) {
+        if (mode === "video") actionVid.play().catch(() => {});
+        else actionVid.pause();
+      }
+      if (mode === "360" && flagshipViewer && flagshipViewer.resize) {
+        setTimeout(() => flagshipViewer.resize(), 60);
+      }
+    }
+
+    // Reusable Interactive 360° Three.js Bicycle Turntable Engine
+    function create360BikeViewer(containerEl, opts = {}) {
+      if (!containerEl) return null;
+      const accentHex = opts.accent || "#FF5A1F";
+      const bikeStyle = opts.style || "mtb";
+      const onAngleChange = opts.onAngleChange || (() => {});
+
+      // Clean any previous canvas
+      containerEl.innerHTML = "";
+
+      // Graceful fallback if Three.js CDN is unavailable offline
+      if (typeof THREE === "undefined") {
+        containerEl.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+            <div id="fallback-spin-wrap" class="transition-transform duration-150">${getProductSvg(bikeStyle, accentHex)}</div>
+            <div class="text-[11px] text-neutral-400 mt-2">360° Studio Preview</div>
+          </div>
+        `;
+        return {
+          setColor: () => {},
+          setAngleDeg: (deg) => {
+            const w = containerEl.querySelector("#fallback-spin-wrap");
+            if (w) w.style.transform = `perspective(700px) rotateY(${deg}deg)`;
+            onAngleChange(Math.round(((deg % 360) + 360) % 360));
+          },
+          setAutoSpin: () => {},
+          resize: () => {},
+          destroy: () => { containerEl.innerHTML = ""; }
+        };
+      }
+
+      try {
+        const scene = new THREE.Scene();
+        const width = containerEl.clientWidth || 560;
+        const height = containerEl.clientHeight || 320;
+        const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+        camera.position.set(0, 1.15, 5.1);
+        camera.lookAt(0, 0.45, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height);
+        containerEl.appendChild(renderer.domElement);
+
+        // Studio Lighting
+        const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+        keyLight.position.set(4, 6, 5);
+        scene.add(keyLight);
+        const rimLight = new THREE.PointLight(accentHex, 1.4, 15);
+        rimLight.position.set(-4, 2.5, -3);
+        scene.add(rimLight);
+
+        // Showroom Turntable Platform
+        const turntableGroup = new THREE.Group();
+        scene.add(turntableGroup);
+
+        const discGeo = new THREE.CylinderGeometry(2.25, 2.35, 0.1, 48);
+        const discMat = new THREE.MeshStandardMaterial({ color: 0x16161e, metalness: 0.6, roughness: 0.35 });
+        const disc = new THREE.Mesh(discGeo, discMat);
+        disc.position.y = -0.58;
+        turntableGroup.add(disc);
+
+        const ringGeo = new THREE.TorusGeometry(2.28, 0.025, 12, 64);
+        const ringMat = new THREE.MeshBasicMaterial({ color: accentHex });
+        const glowRing = new THREE.Mesh(ringGeo, ringMat);
+        glowRing.rotation.x = Math.PI / 2;
+        glowRing.position.y = -0.52;
+        turntableGroup.add(glowRing);
+
+        // Materials
+        const frameMat = new THREE.MeshStandardMaterial({ color: accentHex, metalness: 0.65, roughness: 0.25 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x1a1a22, metalness: 0.4, roughness: 0.55 });
+        const tyreMat = new THREE.MeshStandardMaterial({ color: 0x121216, metalness: 0.1, roughness: 0.85 });
+        const metalMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 0.85, roughness: 0.2 });
+
+        // Helper to build a cylinder tube between two 3D points
+        const addTube = (p1, p2, radius, mat) => {
+          const v1 = new THREE.Vector3(...p1);
+          const v2 = new THREE.Vector3(...p2);
+          const dist = v1.distanceTo(v2);
+          const geo = new THREE.CylinderGeometry(radius, radius, dist, 14);
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.copy(v1).add(v2).multiplyScalar(0.5);
+          mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v2.clone().sub(v1).normalize());
+          turntableGroup.add(mesh);
+          return mesh;
+        };
+
+        // Helper to build detailed bicycle wheel
+        const isRoad = bikeStyle === "road";
+        const isKids = bikeStyle === "kids";
+        const isEbike = bikeStyle === "ebike";
+        const wheelR = isKids ? 0.58 : 0.72;
+        const tyreTube = isRoad ? 0.055 : 0.105;
+
+        const addWheel = (wx) => {
+          const wGroup = new THREE.Group();
+          wGroup.position.set(wx, 0.22, 0);
+          const tyre = new THREE.Mesh(new THREE.TorusGeometry(wheelR, tyreTube, 16, 40), tyreMat);
+          wGroup.add(tyre);
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(wheelR - tyreTube * 0.75, 0.022, 10, 40), frameMat);
+          wGroup.add(rim);
+          const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.18, 16), metalMat);
+          hub.rotation.x = Math.PI / 2;
+          wGroup.add(hub);
+          // Disc Brake Rotor
+          const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.015, 24), metalMat);
+          rotor.rotation.x = Math.PI / 2;
+          rotor.position.z = 0.09;
+          wGroup.add(rotor);
+          // Spokes
+          for (let i = 0; i < 8; i++) {
+            const ang = (i / 8) * Math.PI;
+            const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, wheelR * 1.9, 6), metalMat);
+            spoke.rotation.z = ang;
+            wGroup.add(spoke);
+          }
+          turntableGroup.add(wGroup);
+        };
+
+        addWheel(-1.22);
+        addWheel(1.22);
+
+        // Main Alloy Frame Geometry
+        const bb = [-0.12, 0.16, 0];
+        const seatTop = [-0.42, 1.05, 0];
+        const headTop = [0.76, 1.12, 0];
+        const headBot = [0.84, 0.9, 0];
+        const rearHubL = [-1.22, 0.22, -0.07];
+        const rearHubR = [-1.22, 0.22, 0.07];
+
+        addTube(bb, seatTop, 0.048, frameMat);
+        addTube(seatTop, headTop, 0.044, frameMat);
+        addTube(bb, headBot, isEbike ? 0.085 : 0.056, frameMat); // Thicker downtube for E-Bike battery
+        addTube(headTop, headBot, 0.052, darkMat);
+
+        // Rear Stays
+        addTube(bb, rearHubL, 0.028, frameMat);
+        addTube(bb, rearHubR, 0.028, frameMat);
+        addTube(seatTop, rearHubL, 0.025, frameMat);
+        addTube(seatTop, rearHubR, 0.025, frameMat);
+
+        // Suspension Fork Legs
+        addTube([0.82, 0.96, -0.08], [1.22, 0.22, -0.08], 0.036, metalMat);
+        addTube([0.82, 0.96, 0.08], [1.22, 0.22, 0.08], 0.036, metalMat);
+
+        // E-Bike Battery Pack
+        if (isEbike) {
+          addTube([0.05, 0.36, 0], [0.64, 0.82, 0], 0.11, darkMat);
+        }
+
+        // Seatpost & Saddle
+        addTube(seatTop, [-0.48, 1.28, 0], 0.028, metalMat);
+        const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.18), darkMat);
+        saddle.position.set(-0.5, 1.32, 0);
+        turntableGroup.add(saddle);
+
+        // Handlebar Stem & Wide MTB Bar
+        addTube(headTop, [0.72, 1.28, 0], 0.032, darkMat);
+        addTube([0.72, 1.28, -0.45], [0.72, 1.28, 0.45], 0.026, darkMat);
+        addTube([0.72, 1.28, -0.46], [0.72, 1.28, -0.34], 0.034, frameMat);
+        addTube([0.72, 1.28, 0.34], [0.72, 1.28, 0.46], 0.034, frameMat);
+
+        // Crankset & Chainring
+        const chainring = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.03, 24), darkMat);
+        chainring.rotation.x = Math.PI / 2;
+        chainring.position.set(-0.12, 0.16, 0.08);
+        turntableGroup.add(chainring);
+
+        // Interaction State
+        let autoSpin = opts.autoSpin !== false;
+        let isDragging = false;
+        let prevX = 0;
+        let rotY = 0.45;
+        let animId = null;
+
+        const syncAngle = () => {
+          const deg = Math.round((((rotY * 180) / Math.PI) % 360 + 360) % 360);
+          onAngleChange(deg);
+        };
+
+        const onPointerDown = (clientX) => {
+          isDragging = true;
+          prevX = clientX;
+          autoSpin = false;
+        };
+        const onPointerMove = (clientX) => {
+          if (!isDragging) return;
+          const dx = clientX - prevX;
+          prevX = clientX;
+          rotY += dx * 0.012;
+          syncAngle();
+        };
+        const onPointerUp = () => { isDragging = false; };
+
+        const dom = renderer.domElement;
+        dom.addEventListener("mousedown", (e) => onPointerDown(e.clientX));
+        window.addEventListener("mousemove", (e) => onPointerMove(e.clientX));
+        window.addEventListener("mouseup", onPointerUp);
+
+        dom.addEventListener("touchstart", (e) => {
+          if (e.touches.length) onPointerDown(e.touches[0].clientX);
+        }, { passive: true });
+        dom.addEventListener("touchmove", (e) => {
+          if (e.touches.length) onPointerMove(e.touches[0].clientX);
+        }, { passive: true });
+        dom.addEventListener("touchend", onPointerUp);
+
+        const animate = () => {
+          animId = requestAnimationFrame(animate);
+          if (autoSpin && !isDragging) {
+            rotY += 0.008;
+            syncAngle();
+          }
+          turntableGroup.rotation.y = rotY;
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        return {
+          setColor: (hex) => {
+            frameMat.color.set(hex);
+            ringMat.color.set(hex);
+            rimLight.color.set(hex);
+          },
+          setAngleDeg: (deg) => {
+            autoSpin = false;
+            rotY = (Number(deg) * Math.PI) / 180;
+            syncAngle();
+          },
+          setAutoSpin: (val) => { autoSpin = val; },
+          getAutoSpin: () => autoSpin,
+          resize: () => {
+            const w = containerEl.clientWidth || 560;
+            const h = containerEl.clientHeight || 320;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          },
+          destroy: () => {
+            if (animId) cancelAnimationFrame(animId);
+            renderer.dispose();
+            containerEl.innerHTML = "";
+          }
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    let flagshipViewer = null;
+    let modal360Viewer = null;
+
+    function initFlagship360() {
+      const container = document.getElementById("flagship-360-container");
+      if (!container) return;
+      if (flagshipViewer) flagshipViewer.destroy();
+      flagshipViewer = create360BikeViewer(container, {
+        accent: "#FF5A1F",
+        style: "mtb",
+        autoSpin: true,
+        onAngleChange: (deg) => {
+          const badge = document.getElementById("flagship-angle-badge");
+          const slider = document.getElementById("flagship-360-slider");
+          if (badge) badge.textContent = `${deg}°`;
+          if (slider && document.activeElement !== slider) slider.value = deg;
+        }
+      });
+    }
+
+    function setFlagship360Color(hex, btnEl) {
+      if (flagshipViewer) flagshipViewer.setColor(hex);
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll("button").forEach(b => {
+          b.classList.remove("ring-2", "ring-white");
+          b.classList.add("ring-1", "ring-white/30");
+        });
+        btnEl.classList.remove("ring-1", "ring-white/30");
+        btnEl.classList.add("ring-2", "ring-white");
+      }
+    }
+
+    function scrubFlagship360(deg) {
+      if (flagshipViewer) {
+        flagshipViewer.setAngleDeg(deg);
+        const btn = document.getElementById("btn-flagship-autospin");
+        if (btn) btn.textContent = "▶ Auto-Spin";
+      }
+    }
+
+    function toggleFlagshipAutoSpin() {
+      if (!flagshipViewer || !flagshipViewer.getAutoSpin) return;
+      const next = !flagshipViewer.getAutoSpin();
+      flagshipViewer.setAutoSpin(next);
+      const btn = document.getElementById("btn-flagship-autospin");
+      if (btn) btn.textContent = next ? "⏸ Auto-Spin" : "▶ Auto-Spin";
+    }
+
+    function selectHotspot(key) {
+      const data = HOTSPOTS[key];
+      if (!data) return;
+      document.getElementById("hs-tag").textContent = data.tag;
+      document.getElementById("hs-title").textContent = data.title;
+      document.getElementById("hs-desc").textContent = data.desc;
+      document.getElementById("hs-bullets").innerHTML = data.bullets.map(b => `
+        <div class="flex items-center gap-2 text-xs text-neutral-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-blaze"></span><span>${b}</span>
+        </div>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 5. CATALOG FILTERING & RENDERING
+    // ---------------------------------------------------------
+    function jumpToCategory(cat) {
+      selectCategory(cat);
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectCategory(cat) {
+      state.activeCategory = cat;
+      state.activeSubFilter = "All";
+
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blaze text-white shadow-lg shadow-blaze/25 transition-all"
+          : "cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all";
+      });
+
+      renderSubFilters();
+      renderProducts();
+    }
+
+    function renderSubFilters() {
+      const bar = document.getElementById("subfilter-bar");
+      const subMap = {
+        kids: ["All", "2-5 Yrs", "5-8 Yrs", "8-12 Yrs"],
+        ebike: ["All", "35-50 km Range", "50-80 km Range"],
+        accessories: ["All", "Helmets & Safety", "Lights & Bells", "Locks", "Pumps & Tools", "Add-ons"]
+      };
+      const opts = subMap[state.activeCategory];
+      if (!opts) {
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+        return;
+      }
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+      bar.innerHTML = opts.map(opt => {
+        const active = state.activeSubFilter === opt;
+        return `<button onclick="setSubFilter('${opt}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+          active ? "bg-white text-obsidian border-white" : "bg-charcoal text-neutral-300 border-white/10 hover:border-blaze/50"
+        }">${opt}</button>`;
+      }).join("");
+    }
+
+    function setSubFilter(val) {
+      state.activeSubFilter = val;
+      renderSubFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      if (!grid) return;
+
+      const filtered = PRODUCTS.filter(item => {
+        const catMatch = state.activeCategory === "all" || item.category === state.activeCategory;
+        const subMatch = state.activeSubFilter === "All" || item.subCategory === state.activeSubFilter;
+        return catMatch && subMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-10 rounded-2xl bg-charcoal border border-white/10 text-center text-sm text-neutral-400">No items in this filter yet. Click <strong class="text-amber-300">+ Add / Edit Prices</strong> to add products.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isAccessory = item.category === "accessories";
+        const emiEligible = !isAccessory && item.price > EMI_THRESHOLD;
+        const estMonthly = Math.ceil(calculateEmi(item.price, 12, 15).monthly);
+
+        return `
+          <article class="group rounded-2xl bg-charcoal border border-white/10 hover:border-blaze/50 p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-wider text-neutral-300">
+                  ${item.badge || "Featured"}
+                </span>
+                ${emiEligible
+                  ? `<button onclick="checkEmiForProduct('${item.id}')" class="px-2.5 py-1 rounded-full bg-blaze/15 hover:bg-blaze/25 border border-blaze/40 text-blaze text-[10px] font-bold transition-colors">
+                       Bank EMI from ${formatINR(estMonthly)}/mo
+                     </button>`
+                  : `<span class="px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 text-[10px] font-medium">
+                       ${isAccessory ? (item.subCategory || "Gear") : "Direct Buy"}
+                     </span>`
+                }
+              </div>
+
+              <div
+                onclick="openProductModal('${item.id}')"
+                class="relative cursor-pointer rounded-xl bg-gradient-to-b from-carbon to-obsidian border border-white/5 p-2 mb-4 flex items-center justify-center overflow-hidden group-hover:border-blaze/40 transition-colors"
+              >
+                ${getProductVisual(item, "h-40")}
+                <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1">
+                  ${!isAccessory ? `<span class="px-2 py-0.5 rounded-md bg-obsidian/85 backdrop-blur-sm border border-blaze/40 text-[10px] font-bold text-blaze">🔄 360° &amp; Video</span>` : `<span></span>`}
+                  <span class="px-2 py-0.5 rounded-md bg-obsidian/85 backdrop-blur-sm border border-white/15 text-[10px] font-semibold text-neutral-200 group-hover:border-blaze group-hover:text-blaze transition-colors">
+                    👁 View
+                  </span>
+                </div>
+              </div>
+
+              <h3 onclick="openProductModal('${item.id}')" class="cursor-pointer font-display text-xl font-bold uppercase text-white group-hover:text-blaze transition-colors">
+                ${item.name}
+              </h3>
+
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                ${(item.specs || []).slice(0, 4).map(s => `
+                  <span class="px-2 py-0.5 rounded-md bg-obsidian border border-white/10 text-[10px] text-neutral-300">${s}</span>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-display text-2xl font-bold text-white leading-none">${formatINR(item.price)}</div>
+                <div class="text-[10px] text-neutral-400 mt-1">${emiEligible ? "Eligible for Bank EMI" : "Store Pickup ₹0 Adv."}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  onclick="openProductModal('${item.id}')"
+                  class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-neutral-200 text-xs font-bold transition-all"
+                >
+                  View
+                </button>
+                <button
+                  onclick="addToQuery('${item.id}', this)"
+                  class="px-3.5 py-2.5 rounded-xl bg-blaze hover:bg-blazeHover text-white text-xs font-bold shadow-lg shadow-blaze/20 transition-all active:scale-95"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAccessoriesHighlight() {
+      const grid = document.getElementById("accessories-highlight-grid");
+      if (!grid) return;
+      const accs = PRODUCTS.filter(p => p.category === "accessories").slice(0, 4);
+      grid.innerHTML = accs.map(item => `
+        <div class="rounded-2xl bg-obsidian border border-white/10 hover:border-blaze/40 p-4 flex flex-col justify-between transition-all">
+          <div>
+            <div onclick="openProductModal('${item.id}')" class="cursor-pointer rounded-xl bg-charcoal border border-white/5 p-2 mb-3 flex items-center justify-center overflow-hidden">
+              ${getProductVisual(item, "h-28")}
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-blaze">${item.subCategory || "Gear"}</div>
+            <h4 onclick="openProductModal('${item.id}')" class="cursor-pointer font-display text-lg font-bold uppercase text-white mt-0.5 hover:text-blaze transition-colors">${item.name}</h4>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
+            <span class="font-display text-xl font-bold text-white">${formatINR(item.price)}</span>
+            <button onclick="addToQuery('${item.id}', this)" class="px-3 py-1.5 rounded-lg bg-blaze/15 hover:bg-blaze border border-blaze/40 text-blaze hover:text-white text-xs font-bold transition-colors">
+              + Add
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 6. QUERY & PAY DRAWER, UPI QR SCANNER & BANK EMI LOGIC
+    // ---------------------------------------------------------
+    function openDrawer() {
+      document.getElementById("drawer-backdrop").classList.remove("hidden");
+      document.getElementById("query-drawer").classList.remove("translate-x-full");
+      updateDrawerUI();
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawer-backdrop").classList.add("hidden");
+      document.getElementById("query-drawer").classList.add("translate-x-full");
+    }
+
+    function addToQuery(productId, btnEl) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = state.cart.find(c => c.id === productId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: productId, qty: 1 });
+
+      updateDrawerUI();
+      showToast(`Added ${prod.name} to Query List`);
+
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✓ Added";
+        setTimeout(() => { btnEl.textContent = orig; }, 900);
+      }
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateDrawerUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(c => c.id !== productId);
+      updateDrawerUI();
+    }
+
+    function checkEmiForProduct(productId) {
+      if (!state.cart.some(c => c.id === productId)) {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+      state.paymentMode = "emi";
+      openDrawer();
+    }
+
+    function setFulfillment(mode) {
+      state.fulfillment = mode;
+      updateDrawerUI();
+    }
+
+    function setPaymentMode(mode) {
+      const subtotal = getCartSubtotal();
+      if (mode === "emi" && subtotal <= EMI_THRESHOLD) {
+        showToast("Bank EMI unlocks on orders above ₹6,000.");
+        return;
+      }
+      state.paymentMode = mode;
+      updateDrawerUI();
+    }
+
+    function setEmiCardType(cardType) {
+      state.emiCardType = cardType;
+      updateDrawerUI();
+    }
+
+    function setEmiTenure(months) {
+      state.emiTenure = months;
+      updateDrawerUI();
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, entry) => {
+        const prod = PRODUCTS.find(p => p.id === entry.id);
+        return sum + (prod ? prod.price * entry.qty : 0);
+      }, 0);
+    }
+
+    function getDeliveryInfo(subtotal) {
+      if (state.fulfillment === "pickup") {
+        return { fee: 0, label: "₹0 (Free Store Pickup)", zoneText: "Physical Store Pickup" };
+      }
+      const zoneSel = document.getElementById("delivery-zone-select");
+      const zone = zoneSel ? zoneSel.value : "local";
+      if (zone === "local") {
+        if (subtotal >= 15000) {
+          return { fee: 0, label: "FREE (Order > ₹15,000)", zoneText: "Within 5 km (FREE Local Delivery)" };
+        }
+        return { fee: 150, label: "₹150", zoneText: "Within 5 km (Local)" };
+      }
+      if (zone === "mid") return { fee: 300, label: "₹300", zoneText: "5 km – 15 km (City Limits)" };
+      if (zone === "far") return { fee: 500, label: "₹500", zoneText: "15 km – 30 km (Extended)" };
+      return { fee: 0, label: "Confirm on WhatsApp", zoneText: "Outstation / Box-Packed" };
+    }
+
+    function drawDynamicUpiQr(amount) {
+      const canvas = document.getElementById("upi-qr-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+
+      const cells = 21;
+      const pad = 10;
+      const cell = (size - pad * 2) / cells;
+      const seedStr = `${STORE_UPI_ID}|${amount}|DUTTACYCLE`;
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash ^= seedStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const drawFinder = (gx, gy) => {
+        ctx.fillStyle = "#0B0B0F";
+        ctx.fillRect(pad + gx * cell, pad + gy * cell, cell * 7, cell * 7);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(pad + (gx + 1) * cell, pad + (gy + 1) * cell, cell * 5, cell * 5);
+        ctx.fillStyle = "#0B0B0F";
+        ctx.fillRect(pad + (gx + 2) * cell, pad + (gy + 2) * cell, cell * 3, cell * 3);
+      };
+
+      drawFinder(0, 0);
+      drawFinder(cells - 7, 0);
+      drawFinder(0, cells - 7);
+
+      ctx.fillStyle = "#0B0B0F";
+      for (let y = 0; y < cells; y++) {
+        for (let x = 0; x < cells; x++) {
+          const inTL = x < 8 && y < 8;
+          const inTR = x >= cells - 8 && y < 8;
+          const inBL = x < 8 && y >= cells - 8;
+          if (inTL || inTR || inBL) continue;
+          const bit = ((hash >>> ((x * 5 + y * 3) % 24)) ^ (x * 7 + y * 13 + amount)) & 1;
+          if (bit) {
+            ctx.fillRect(pad + x * cell, pad + y * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+
+      // Center Blaze accent badge
+      ctx.fillStyle = "#FF5A1F";
+      ctx.fillRect(size / 2 - 14, size / 2 - 14, 28, 28);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 11px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("UPI", size / 2, size / 2 + 1);
+    }
+
+    function copyUpiId() {
+      copyTextFallback(STORE_UPI_ID);
+      showToast(`Copied UPI ID: ${STORE_UPI_ID}`);
+    }
+
+    function updateDrawerUI() {
+      const totalItems = state.cart.reduce((acc, c) => acc + c.qty, 0);
+      const navCount = document.getElementById("nav-cart-count");
+      if (navCount) navCount.textContent = totalItems;
+
+      const listEl = document.getElementById("drawer-items-list");
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-charcoal border border-white/10 text-center text-xs text-neutral-400">Your Query List is empty. Add any cycle or accessory to see live UPI QR &amp; Bank EMI options.</div>`;
+      } else {
+        listEl.innerHTML = state.cart.map(entry => {
+          const prod = PRODUCTS.find(p => p.id === entry.id);
+          if (!prod) return "";
+          return `
+            <div class="p-3 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${prod.name}</div>
+                <div class="text-[11px] text-blaze font-semibold mt-0.5">${formatINR(prod.price)} each</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="updateCartQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-obsidian border border-white/15 text-xs font-bold text-white hover:border-blaze">-</button>
+                <span class="w-6 text-center text-xs font-bold text-white">${entry.qty}</span>
+                <button onclick="updateCartQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-obsidian border border-white/15 text-xs font-bold text-white hover:border-blaze">+</button>
+                <button onclick="removeFromCart('${prod.id}')" class="ml-1 text-neutral-500 hover:text-red-400 text-xs px-1" title="Remove">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Upsell Accessories
+      const upsellEl = document.getElementById("drawer-upsell-list");
+      if (upsellEl) {
+        const upsells = PRODUCTS.filter(p => p.category === "accessories" && !state.cart.some(c => c.id === p.id)).slice(0, 4);
+        upsellEl.innerHTML = upsells.map(u => `
+          <button onclick="addToQuery('${u.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-obsidian hover:bg-blaze/15 border border-white/10 hover:border-blaze/50 text-left transition-colors">
+            <div class="text-[11px] font-bold text-white whitespace-nowrap">${u.name}</div>
+            <div class="text-[10px] text-blaze font-semibold">+ ${formatINR(u.price)}</div>
+          </button>
+        `).join("") || `<span class="text-[11px] text-whatsapp">All top accessories added!</span>`;
+      }
+
+      const subtotal = getCartSubtotal();
+      const delivery = getDeliveryInfo(subtotal);
+      const grandTotal = subtotal + delivery.fee;
+      const emiEligible = subtotal > EMI_THRESHOLD;
+
+      if (!emiEligible && state.paymentMode === "emi") {
+        state.paymentMode = "full";
+      }
+
+      // Fulfillment buttons
+      const pickupBtn = document.getElementById("btn-fulfill-pickup");
+      const deliveryBtn = document.getElementById("btn-fulfill-delivery");
+      const deliveryBox = document.getElementById("delivery-options-box");
+      if (pickupBtn && deliveryBtn && deliveryBox) {
+        const isPickup = state.fulfillment === "pickup";
+        pickupBtn.className = isPickup
+          ? "p-3 rounded-xl border border-whatsapp bg-whatsapp/10 text-left transition-all"
+          : "p-3 rounded-xl border border-white/10 bg-charcoal hover:border-white/25 text-left transition-all";
+        deliveryBtn.className = !isPickup
+          ? "p-3 rounded-xl border border-blaze bg-blaze/10 text-left transition-all"
+          : "p-3 rounded-xl border border-white/10 bg-charcoal hover:border-white/25 text-left transition-all";
+        deliveryBox.classList.toggle("hidden", isPickup);
+      }
+
+      // EMI eligibility tag
+      const emiTag = document.getElementById("emi-eligibility-tag");
+      if (emiTag) {
+        if (emiEligible) {
+          emiTag.textContent = "EMI UNLOCKED";
+          emiTag.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-whatsapp/15 text-whatsapp border border-whatsapp/40";
+        } else {
+          emiTag.textContent = "ADD > ₹6,000 FOR EMI";
+          emiTag.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 text-neutral-400 border border-white/10";
+        }
+      }
+
+      // Payment mode buttons & panels
+      const fullBtn = document.getElementById("btn-pay-full");
+      const emiBtn = document.getElementById("btn-pay-emi");
+      const upiPanel = document.getElementById("upi-scanner-panel");
+      const emiPanel = document.getElementById("emi-config-panel");
+      const isEmi = state.paymentMode === "emi" && emiEligible;
+
+      if (fullBtn && emiBtn) {
+        fullBtn.className = !isEmi
+          ? "p-3 rounded-xl border border-blaze bg-blaze/10 text-left transition-all"
+          : "p-3 rounded-xl border border-white/10 bg-charcoal hover:border-white/25 text-left transition-all";
+        emiBtn.className = isEmi
+          ? "p-3 rounded-xl border border-blaze bg-blaze/10 text-left transition-all"
+          : `p-3 rounded-xl border border-white/10 bg-charcoal text-left transition-all ${emiEligible ? "hover:border-white/25" : "opacity-50 cursor-not-allowed"}`;
+      }
+
+      if (upiPanel && emiPanel) {
+        upiPanel.classList.toggle("hidden", isEmi);
+        emiPanel.classList.toggle("hidden", !isEmi);
+      }
+
+      // Update UPI Scanner
+      const qrAmt = document.getElementById("qr-live-amount");
+      if (qrAmt) qrAmt.textContent = formatINR(grandTotal);
+      drawDynamicUpiQr(grandTotal);
+
+      const upiNote = document.getElementById("upi-policy-note");
+      if (upiNote) {
+        upiNote.innerHTML = state.fulfillment === "pickup"
+          ? `<span class="text-whatsapp font-semibold">Store Pickup:</span> ₹0 advance needed online. You can inspect and pay directly at Dutta Cycle &amp; Sons, or pay early via QR.`
+          : `<span class="text-blaze font-semibold">Prepaid Home Delivery:</span> Pay full amount via UPI first, share screenshot on WhatsApp, and we dispatch with your Digital GST Invoice.`;
+      }
+
+      // Update EMI Panel
+      document.querySelectorAll(".emi-card-btn").forEach(btn => {
+        const active = btn.dataset.card === state.emiCardType;
+        btn.className = active
+          ? "emi-card-btn py-2 px-2 rounded-lg text-[11px] font-bold border border-blaze bg-blaze text-white transition-all"
+          : "emi-card-btn py-2 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-obsidian text-neutral-300 hover:border-white/25 transition-all";
+      });
+      document.querySelectorAll(".emi-tenure-btn").forEach(btn => {
+        const active = Number(btn.dataset.tenure) === state.emiTenure;
+        btn.className = active
+          ? "emi-tenure-btn py-2 rounded-lg text-xs font-bold border border-blaze bg-blaze text-white transition-all"
+          : "emi-tenure-btn py-2 rounded-lg text-xs font-semibold border border-white/10 bg-obsidian text-neutral-300 hover:border-white/25 transition-all";
+      });
+
+      const annualRate = state.emiTenure === 3 ? 0 : (state.emiTenure === 6 ? 13 : 15);
+      const emiCalc = calculateEmi(grandTotal, state.emiTenure, annualRate);
+      const emiMonthlyEl = document.getElementById("emi-monthly-val");
+      const emiIntEl = document.getElementById("emi-interest-val");
+      const emiTotEl = document.getElementById("emi-total-val");
+      const emiApprovalEl = document.getElementById("emi-approval-note");
+      const bankName = document.getElementById("emi-bank-select") ? document.getElementById("emi-bank-select").value : "HDFC Bank";
+
+      if (emiMonthlyEl) emiMonthlyEl.textContent = `${formatINR(Math.ceil(emiCalc.monthly))}/mo`;
+      if (emiIntEl) emiIntEl.textContent = annualRate === 0 ? "0% (No-Cost EMI)" : `${annualRate}% p.a. (${formatINR(emiCalc.interest)})`;
+      if (emiTotEl) emiTotEl.textContent = formatINR(emiCalc.total);
+      if (emiApprovalEl) {
+        emiApprovalEl.innerHTML = state.fulfillment === "pickup"
+          ? `Visit <strong class="text-white">Dutta Cycle &amp; Sons</strong> with Aadhaar/PAN or your <strong class="text-white">${bankName}</strong> card to complete EMI at our counter (₹0 online advance).`
+          : `For Home Delivery, our team will process your <strong class="text-white">${bankName} (${state.emiCardType})</strong> approval on WhatsApp first; cycle dispatches immediately after Bank Delivery Order (DO) confirmation.`;
+      }
+
+      // Summary Totals
+      document.getElementById("summary-subtotal").textContent = formatINR(subtotal);
+      document.getElementById("summary-delivery").textContent = delivery.label;
+      document.getElementById("summary-grand-total").textContent = formatINR(grandTotal);
+    }
+
+    function sendCartToWhatsApp() {
+      if (state.cart.length === 0) {
+        showToast("Please add at least one cycle or accessory first.");
+        return;
+      }
+
+      const subtotal = getCartSubtotal();
+      const delivery = getDeliveryInfo(subtotal);
+      const grandTotal = subtotal + delivery.fee;
+      const pinVal = (document.getElementById("delivery-pin-input")?.value || "").trim();
+      const bankName = document.getElementById("emi-bank-select")?.value || "HDFC Bank";
+      const isEmi = state.paymentMode === "emi" && subtotal > EMI_THRESHOLD;
+
+      const lines = state.cart.map((entry, idx) => {
+        const prod = PRODUCTS.find(p => p.id === entry.id);
+        return prod ? `${idx + 1}. ${prod.name} x${entry.qty} — ${formatINR(prod.price * entry.qty)}` : "";
+      }).filter(Boolean);
+
+      // Generate Live Order Tracking ID
+      const newOrderId = `DCS-2026-${Math.floor(2000 + Math.random() * 7999)}`;
+      state.lastGeneratedOrderId = newOrderId;
+      TRACK_ORDERS[newOrderId] = {
+        id: newOrderId,
+        customer: "Website Customer",
+        items: lines.map(l => l.replace(/^\d+\.\s*/, "")),
+        subtotal,
+        deliveryCharge: delivery.fee,
+        total: grandTotal,
+        paymentBadge: isEmi
+          ? `${bankName.toUpperCase()} (${state.emiTenure} MO EMI)`
+          : (state.fulfillment === "pickup" ? "STORE PICKUP (₹0 ADVANCE)" : "PREPAID DIRECT UPI"),
+        fulfillment: state.fulfillment === "pickup"
+          ? "Physical Store Pickup — Dutta Cycle & Sons"
+          : `Home Delivery — ${delivery.zoneText}${pinVal ? ` (${pinVal})` : ""}`,
+        frameNo: `DCS-NEW-${Math.floor(10000 + Math.random() * 89999)}`,
+        stepIndex: 0,
+        eta: "Awaiting WhatsApp Confirmation from Dutta Cycle & Sons",
+        steps: [
+          { label: "Query Sent to Dutta Cycle & Sons WhatsApp", time: "Just Now" },
+          { label: isEmi ? `${bankName} EMI Approval & GST Bill` : "Stock & Payment Verification", time: "Pending" },
+          { label: "Workshop Assembly & 24-Point Check", time: "Pending" },
+          { label: state.fulfillment === "pickup" ? "Ready at Showroom Counter" : "Out for Ready-to-Ride Delivery", time: "Pending" },
+          { label: state.fulfillment === "pickup" ? "Picked Up at Store" : "Delivered to Customer", time: "Pending" }
+        ]
+      };
+
+      let msg = `Hello *Dutta Cycle & Sons*! 🚲\n`;
+      msg += `Order Ref: *${newOrderId}*\n\n`;
+      msg += `*Selected Items:*\n${lines.join("\n")}\n\n`;
+      msg += `*Fulfillment:* ${state.fulfillment === "pickup" ? "Store Pickup (₹0 Advance)" : `Home Delivery — ${delivery.zoneText}`}\n`;
+      if (state.fulfillment === "delivery" && pinVal) msg += `*Area / PIN:* ${pinVal}\n`;
+      msg += `*Delivery Charge:* ${delivery.label}\n`;
+      msg += `*Estimated Total:* ${formatINR(grandTotal)}\n\n`;
+
+      if (isEmi) {
+        const rate = state.emiTenure === 3 ? 0 : (state.emiTenure === 6 ? 13 : 15);
+        const emi = calculateEmi(grandTotal, state.emiTenure, rate);
+        msg += `*Payment Mode:* Bank / Card EMI\n`;
+        msg += `• Type: ${state.emiCardType}\n`;
+        msg += `• Bank: ${bankName}\n`;
+        msg += `• Tenure: ${state.emiTenure} Months (~${formatINR(Math.ceil(emi.monthly))}/mo)\n\n`;
+      } else {
+        msg += `*Payment Mode:* ${state.fulfillment === "pickup" ? "Pay at Store (₹0 Online)" : `Full Direct UPI (${STORE_UPI_ID}) Before Dispatch`}\n\n`;
+      }
+      msg += `Please confirm availability and share my Digital GST Invoice!`;
+
+      closeDrawer();
+      openWaModal("WhatsApp Order & Digital Bill Query", msg, newOrderId);
+    }
+
+    function openPhotoWhatsApp() {
+      const msg =
+        `Hello *Dutta Cycle & Sons*! 📷🚲\n\n` +
+        `I am looking for a specific cycle/color not listed on the website. I am attaching a photo here — please let me know if it is available or can be arranged, along with price & Bank EMI options!`;
+      openWaModal("Send Cycle Photo on WhatsApp", msg);
+    }
+
+    function openWaModal(title, message, generatedOrderId = null) {
+      state.lastWaText = message;
+      document.getElementById("wa-modal-title").textContent = title;
+      document.getElementById("wa-modal-preview").textContent = message;
+      document.getElementById("wa-launch-link").href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+      const trackBanner = document.getElementById("wa-generated-track-banner");
+      const trackIdEl = document.getElementById("wa-generated-track-id");
+      if (generatedOrderId) {
+        trackIdEl.textContent = generatedOrderId;
+        trackBanner.classList.remove("hidden");
+      } else {
+        trackBanner.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("wa-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeWaModal() {
+      const modal = document.getElementById("wa-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function copyWaMessage() {
+      copyTextFallback(state.lastWaText);
+      showToast("WhatsApp message copied!");
+    }
+
+    function trackNewlyCreatedOrder() {
+      closeWaModal();
+      openTrackModal(state.lastGeneratedOrderId || "DCS-2026-1042");
+    }
+
+    // ---------------------------------------------------------
+    // 7. TRACK YOUR ORDER MODAL LOGIC
+    // ---------------------------------------------------------
+    function openTrackModal(presetId) {
+      renderTrackDemoChips();
+      const input = document.getElementById("track-order-input");
+      const idToLoad = presetId || state.lastGeneratedOrderId || "DCS-2026-1042";
+      if (input) input.value = idToLoad;
+      renderTrackOrder(idToLoad);
+
+      const modal = document.getElementById("track-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeTrackModal() {
+      const modal = document.getElementById("track-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderTrackDemoChips() {
+      const wrap = document.getElementById("track-demo-chips");
+      if (!wrap) return;
+      const keys = Object.keys(TRACK_ORDERS).slice(-4);
+      wrap.innerHTML = keys.map(k => `
+        <button onclick="document.getElementById('track-order-input').value='${k}'; renderTrackOrder('${k}')" class="px-3 py-1 rounded-full bg-charcoal hover:bg-blaze/20 border border-white/15 hover:border-blaze/50 text-[11px] font-mono text-neutral-200 transition-colors">
+          ${k}
+        </button>
+      `).join("");
+    }
+
+    function searchTrackOrder() {
+      const val = (document.getElementById("track-order-input")?.value || "").trim().toUpperCase();
+      renderTrackOrder(val);
+    }
+
+    function renderTrackOrder(orderId) {
+      const box = document.getElementById("track-result-container");
+      if (!box) return;
+      const order = TRACK_ORDERS[orderId];
+      if (!order) {
+        box.innerHTML = `<div class="p-6 rounded-2xl bg-charcoal border border-red-500/30 text-center text-xs text-neutral-300">Order <strong class="text-white font-mono">${orderId || "—"}</strong> not found. Try tapping one of the demo Order IDs above!</div>`;
+        return;
+      }
+
+      const gstBase = Math.round(order.total / 1.12);
+      const gstAmt = order.total - gstBase;
+
+      box.innerHTML = `
+        <div class="rounded-2xl bg-charcoal border border-white/10 p-5 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-sm font-bold text-blaze">${order.id}</span>
+                <span class="px-2 py-0.5 rounded-full bg-whatsapp/15 border border-whatsapp/40 text-whatsapp text-[10px] font-bold">${order.paymentBadge}</span>
+              </div>
+              <div class="text-xs text-neutral-300 mt-1">${order.fulfillment}</div>
+              <div class="text-[11px] text-amber-300 font-semibold mt-1">${order.eta}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-neutral-400 uppercase">Invoice Total</div>
+              <div class="font-display text-2xl font-bold text-white">${formatINR(order.total)}</div>
+            </div>
+          </div>
+
+          <!-- 5-Step Progress Stepper -->
+          <div class="space-y-3">
+            ${order.steps.map((s, idx) => {
+              const done = idx <= order.stepIndex;
+              const current = idx === order.stepIndex;
+              return `
+                <div class="flex items-start gap-3">
+                  <div class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                    done ? "bg-blaze text-white" : "bg-obsidian border border-white/15 text-neutral-500"
+                  }">${done ? "✓" : idx + 1}</div>
+                  <div class="flex-1">
+                    <div class="text-xs font-bold ${current ? "text-blaze" : (done ? "text-white" : "text-neutral-500")}">${s.label}</div>
+                    <div class="text-[10px] text-neutral-400">${s.time}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Expandable Digital GST Invoice Preview -->
+          <details class="rounded-xl bg-obsidian border border-white/10 p-3.5 text-xs">
+            <summary class="cursor-pointer font-bold text-white flex items-center justify-between">
+              <span>📄 View Digital GST Invoice Preview</span>
+              <span class="text-[10px] text-blaze">Frame: ${order.frameNo}</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-[11px] text-neutral-300">
+              <div class="font-bold text-white">DUTTA CYCLE &amp; SONS (ESTD. 1982)</div>
+              <div>Customer: ${order.customer} • Chassis/Frame No: <span class="font-mono text-white">${order.frameNo}</span></div>
+              <div class="pt-1">${order.items.map(i => `<div>• ${i}</div>`).join("")}</div>
+              <div class="pt-2 border-t border-white/10 flex justify-between"><span>Taxable Value</span><span>${formatINR(gstBase)}</span></div>
+              <div class="flex justify-between"><span>GST (12% Incl.)</span><span>${formatINR(gstAmt)}</span></div>
+              <div class="flex justify-between"><span>Delivery Charge</span><span>${formatINR(order.deliveryCharge)}</span></div>
+              <div class="flex justify-between font-bold text-white pt-1 border-t border-white/10"><span>Grand Total</span><span>${formatINR(order.total)}</span></div>
+            </div>
+          </details>
+
+          <button
+            onclick="openWaModal('Order Support — ${order.id}', 'Hello Dutta Cycle & Sons! I need a live update on my Order ID: ${order.id} (${order.items[0]}).')"
+            class="w-full py-2.5 rounded-xl bg-whatsapp hover:bg-whatsappHover text-obsidian font-bold text-xs transition-all"
+          >
+            Chat About Order ${order.id} on WhatsApp &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 8. CYCLE / PRODUCT DETAIL VIEW MODAL LOGIC (PHOTOS + 360° + VIDEO)
+    // ---------------------------------------------------------
+    let currentModalProduct = null;
+
+    function openProductModal(productId, initialTab = "photos") {
+      const item = PRODUCTS.find(p => p.id === productId);
+      if (!item) return;
+      currentModalProduct = item;
+
+      if (modal360Viewer) {
+        modal360Viewer.destroy();
+        modal360Viewer = null;
+      }
+
+      const catLabels = {
+        mtb: "Mountain Bike",
+        road: "Road Cycle",
+        ebike: "Electric Cycle (E-Bike)",
+        kids: "Kids & Junior",
+        accessories: "Accessory & Gear"
+      };
+
+      const isAccessory = item.category === "accessories";
+      const emiEligible = !isAccessory && item.price > EMI_THRESHOLD;
+      const emi3 = calculateEmi(item.price, 3, 0);
+      const emi6 = calculateEmi(item.price, 6, 13);
+      const emi12 = calculateEmi(item.price, 12, 15);
+      const descText = item.description || "Engineered for reliability and comfort, backed by Dutta Cycle & Sons workshop support, ready-to-ride setup, and full digital GST billing.";
+
+      const galleryList = (item.gallery && item.gallery.length > 0)
+        ? item.gallery
+        : (item.imageUrl ? [item.imageUrl] : []);
+      const videoSrc = item.videoUrl || (item.category === "road" || item.category === "ebike" ? ROAD_CYCLE_VIDEO : DEFAULT_CYCLE_VIDEO);
+
+      document.getElementById("pd-category-pill").textContent = catLabels[item.category] || item.category;
+      document.getElementById("pd-modal-title").textContent = item.name;
+
+      document.getElementById("pd-modal-body").innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-6 space-y-3">
+            <!-- Media Switcher Tabs: Photos / 360° View / Video -->
+            <div class="flex items-center gap-1.5 p-1 rounded-xl bg-charcoal border border-white/10">
+              <button id="pd-tab-photos" onclick="switchProductMediaTab('photos')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-blaze text-white transition-all">📷 Photos</button>
+              ${!isAccessory ? `<button id="pd-tab-360" onclick="switchProductMediaTab('360')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-neutral-300 hover:text-white transition-all">🔄 360° View</button>` : ""}
+              <button id="pd-tab-video" onclick="switchProductMediaTab('video')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-neutral-300 hover:text-white transition-all">▶ Video</button>
+            </div>
+
+            <!-- TAB 1: HD PHOTO GALLERY -->
+            <div id="pd-media-photos" class="space-y-2.5">
+              <div id="pd-main-photo-box" class="rounded-2xl bg-gradient-to-b from-carbon to-charcoal border border-white/10 p-2 flex items-center justify-center min-h-[230px] overflow-hidden">
+                ${getProductVisual(item, "h-56")}
+              </div>
+              ${galleryList.length > 1 ? `
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                  ${galleryList.map((url, i) => `
+                    <button onclick="setProductMainPhoto('${url}')" class="w-16 h-12 rounded-xl overflow-hidden border ${i === 0 ? "border-blaze" : "border-white/15"} hover:border-blaze shrink-0 bg-charcoal">
+                      <img src="${url}" alt="Angle ${i + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- TAB 2: INTERACTIVE 360° DRAG-TO-SPIN VIEW -->
+            <div id="pd-media-360" class="hidden space-y-2">
+              <div class="relative rounded-2xl bg-gradient-to-b from-carbon to-obsidian border border-blaze/40 overflow-hidden">
+                <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 pointer-events-none">
+                  <span class="px-2 py-0.5 rounded-full bg-obsidian/85 border border-blaze/40 text-blaze text-[10px] font-bold">DRAG TO SPIN</span>
+                  <span id="pd-360-angle" class="px-2 py-0.5 rounded-full bg-obsidian/85 text-white text-[10px] font-mono">0°</span>
+                </div>
+                <div id="pd-360-canvas-wrap" class="w-full h-56 cursor-grab active:cursor-grabbing"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-1">
+                <span class="text-[11px] text-neutral-400">360° Rotation Slider</span>
+                <input id="pd-360-slider" type="range" min="0" max="360" value="25" oninput="if(modal360Viewer) modal360Viewer.setAngleDeg(this.value)" class="flex-1 accent-[#FF5A1F]" />
+              </div>
+            </div>
+
+            <!-- TAB 3: PLAYABLE PRODUCT VIDEO -->
+            <div id="pd-media-video" class="hidden">
+              <div class="rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
+                <video id="pd-video-player" controls playsinline poster="${item.imageUrl || ""}" class="w-full h-full object-cover">
+                  <source src="${videoSrc}" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-charcoal border border-white/10">
+                <div class="text-[10px] text-neutral-400 uppercase font-bold">Store Pickup</div>
+                <div class="text-xs font-bold text-whatsapp mt-0.5">₹0 Advance</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-charcoal border border-white/10">
+                <div class="text-[10px] text-neutral-400 uppercase font-bold">Delivery</div>
+                <div class="text-xs font-bold text-white mt-0.5">${item.price >= 15000 ? "FREE Local" : "Zone Rates"}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-charcoal border border-white/10">
+                <div class="text-[10px] text-neutral-400 uppercase font-bold">Warranty</div>
+                <div class="text-xs font-bold text-blaze mt-0.5">GST Bill Incl.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 space-y-4">
+            <div>
+              <div class="font-display text-3xl sm:text-4xl font-bold text-white">${formatINR(item.price)}</div>
+              <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">${descText}</p>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">Key Specifications</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${(item.specs || []).map(s => `<span class="px-2.5 py-1 rounded-lg bg-charcoal border border-white/10 text-xs text-neutral-200">${s}</span>`).join("")}
+              </div>
+            </div>
+
+            ${emiEligible ? `
+              <div class="p-3.5 rounded-2xl bg-charcoal border border-blaze/30 space-y-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-blaze">Partner Bank EMI Options</div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="p-2 rounded-xl bg-obsidian border border-white/10">
+                    <div class="text-[10px] text-neutral-400">3 Mo (0%)</div>
+                    <div class="text-xs font-bold text-white mt-0.5">${formatINR(Math.ceil(emi3.monthly))}/m</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-obsidian border border-white/10">
+                    <div class="text-[10px] text-neutral-400">6 Months</div>
+                    <div class="text-xs font-bold text-white mt-0.5">${formatINR(Math.ceil(emi6.monthly))}/m</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-obsidian border border-white/10">
+                    <div class="text-[10px] text-neutral-400">12 Months</div>
+                    <div class="text-xs font-bold text-white mt-0.5">${formatINR(Math.ceil(emi12.monthly))}/m</div>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="space-y-2 pt-1">
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  onclick="addToQuery('${item.id}'); closeProductModal(); openDrawer();"
+                  class="py-3 px-4 rounded-xl bg-blaze hover:bg-blazeHover text-white font-bold text-xs sm:text-sm shadow-lg shadow-blaze/25 transition-all active:scale-95"
+                >
+                  + Add to Query &amp; Pay
+                </button>
+                ${emiEligible ? `
+                  <button
+                    onclick="closeProductModal(); checkEmiForProduct('${item.id}');"
+                    class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs sm:text-sm transition-all active:scale-95"
+                  >
+                    Configure Bank EMI
+                  </button>
+                ` : `
+                  <button
+                    onclick="askProductOnWhatsApp('${item.id}')"
+                    class="py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsappHover text-obsidian font-bold text-xs sm:text-sm transition-all active:scale-95"
+                  >
+                    Ask on WhatsApp
+                  </button>
+                `}
+              </div>
+              ${emiEligible ? `
+                <button
+                  onclick="askProductOnWhatsApp('${item.id}')"
+                  class="w-full py-2.5 px-4 rounded-xl bg-whatsapp/15 hover:bg-whatsapp/25 border border-whatsapp/40 text-whatsapp font-bold text-xs transition-all"
+                >
+                  Ask About This Cycle on WhatsApp &rarr;
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById("product-detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (initialTab !== "photos") {
+        switchProductMediaTab(initialTab);
+      }
+    }
+
+    function setProductMainPhoto(url) {
+      const box = document.getElementById("pd-main-photo-box");
+      if (!box) return;
+      box.innerHTML = `<img src="${url}" alt="Cycle View" class="w-full h-56 object-cover rounded-lg" />`;
+    }
+
+    function switchProductMediaTab(tab) {
+      ["photos", "360", "video"].forEach(t => {
+        const pane = document.getElementById(`pd-media-${t}`);
+        const btn = document.getElementById(`pd-tab-${t}`);
+        const active = t === tab;
+        if (pane) pane.classList.toggle("hidden", !active);
+        if (btn) {
+          btn.className = active
+            ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-blaze text-white transition-all"
+            : "flex-1 py-1.5 rounded-lg text-xs font-semibold text-neutral-300 hover:text-white transition-all";
+        }
+      });
+
+      const vid = document.getElementById("pd-video-player");
+      if (vid) {
+        if (tab === "video") vid.play().catch(() => {});
+        else vid.pause();
+      }
+
+      if (tab === "360" && currentModalProduct) {
+        setTimeout(() => {
+          const wrap = document.getElementById("pd-360-canvas-wrap");
+          if (wrap && !modal360Viewer) {
+            modal360Viewer = create360BikeViewer(wrap, {
+              accent: currentModalProduct.accent || "#FF5A1F",
+              style: currentModalProduct.style || currentModalProduct.category,
+              autoSpin: true,
+              onAngleChange: (deg) => {
+                const lbl = document.getElementById("pd-360-angle");
+                const sl = document.getElementById("pd-360-slider");
+                if (lbl) lbl.textContent = `${deg}°`;
+                if (sl && document.activeElement !== sl) sl.value = deg;
+              }
+            });
+          } else if (modal360Viewer && modal360Viewer.resize) {
+            modal360Viewer.resize();
+          }
+        }, 40);
+      }
+    }
+
+    function closeProductModal() {
+      const vid = document.getElementById("pd-video-player");
+      if (vid) vid.pause();
+      if (modal360Viewer) {
+        modal360Viewer.destroy();
+        modal360Viewer = null;
+      }
+      const modal = document.getElementById("product-detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function askProductOnWhatsApp(productId) {
+      const item = PRODUCTS.find(p => p.id === productId);
+      if (!item) return;
+      const msg =
+        `Hello *Dutta Cycle & Sons*! 🚲\n\n` +
+        `I was viewing *${item.name}* (${formatINR(item.price)}) on your website.\n` +
+        `Please share live photos/video, current availability, and best price!`;
+      closeProductModal();
+      openWaModal(`Inquiry — ${item.name}`, msg);
+    }
+
+    // ---------------------------------------------------------
+    // 9. STORE ADMIN / INVENTORY & PRICE MANAGER LOGIC
+    // ---------------------------------------------------------
+    let pendingDeleteId = null;
+    let pendingResetConfirm = false;
+
+    function openAdminModal(initialTab = "manage") {
+      switchAdminTab(initialTab);
+      renderAdminList();
+      const modal = document.getElementById("admin-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAdminModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById("admin-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchAdminTab(tab) {
+      const managePane = document.getElementById("admin-pane-manage");
+      const addPane = document.getElementById("admin-pane-add");
+      const manageBtn = document.getElementById("admin-tab-manage");
+      const addBtn = document.getElementById("admin-tab-add");
+
+      const isManage = tab === "manage";
+      managePane.classList.toggle("hidden", !isManage);
+      addPane.classList.toggle("hidden", isManage);
+
+      manageBtn.className = isManage
+        ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-obsidian shadow transition-all"
+        : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all";
+      addBtn.className = !isManage
+        ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-obsidian shadow transition-all"
+        : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal hover:bg-carbon text-neutral-300 border border-white/10 transition-all";
+    }
+
+    function refreshAllCatalogViews() {
+      saveProducts();
+      renderProducts();
+      renderAccessoriesHighlight();
+      updateDrawerUI();
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const countEl = document.getElementById("admin-total-count");
+      if (countEl) countEl.textContent = PRODUCTS.length;
+
+      const listEl = document.getElementById("admin-product-list");
+      if (!listEl) return;
+
+      const q = (document.getElementById("admin-search-input")?.value || "").trim().toLowerCase();
+      const cat = document.getElementById("admin-cat-filter")?.value || "all";
+
+      const items = PRODUCTS.filter(p => {
+        const matchCat = cat === "all" || p.category === cat;
+        const matchText = !q || p.name.toLowerCase().includes(q) || (p.badge || "").toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-charcoal border border-white/10 text-center text-xs text-neutral-400">No matching products found.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => `
+        <div class="p-3.5 rounded-2xl bg-charcoal border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-bold uppercase text-amber-300">${item.category}</span>
+              <span class="text-sm font-bold text-white truncate">${item.name}</span>
+            </div>
+            <div class="text-[11px] text-neutral-400 mt-1">Current Price: <strong class="text-white">${formatINR(item.price)}</strong></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="adjustProductPrice('${item.id}', -500)" class="px-2 py-1.5 rounded-lg bg-obsidian hover:bg-red-500/20 border border-white/10 text-[11px] font-bold text-red-300">-500</button>
+            <button onclick="adjustProductPrice('${item.id}', -100)" class="px-2 py-1.5 rounded-lg bg-obsidian hover:bg-red-500/20 border border-white/10 text-[11px] font-bold text-red-300">-100</button>
+            <input
+              type="number"
+              value="${item.price}"
+              onchange="setProductPriceDirect('${item.id}', this.value)"
+              class="w-24 px-2.5 py-1.5 rounded-lg bg-obsidian border border-white/15 text-xs font-bold text-white text-center focus:border-amber-400 focus:outline-none"
+              aria-label="Direct price for ${item.name}"
+            />
+            <button onclick="adjustProductPrice('${item.id}', 100)" class="px-2 py-1.5 rounded-lg bg-obsidian hover:bg-whatsapp/20 border border-white/10 text-[11px] font-bold text-whatsapp">+100</button>
+            <button onclick="adjustProductPrice('${item.id}', 500)" class="px-2 py-1.5 rounded-lg bg-obsidian hover:bg-whatsapp/20 border border-white/10 text-[11px] font-bold text-whatsapp">+500</button>
+
+            <button onclick="startEditProduct('${item.id}')" class="ml-1 px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-obsidian text-[11px] font-bold transition-colors">Edit</button>
+            ${pendingDeleteId === item.id
+              ? `<button onclick="confirmDeleteProduct('${item.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Confirm Del?</button>`
+              : `<button onclick="requestDeleteProduct('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 text-neutral-400 hover:text-red-300 text-[11px] font-bold">Del</button>`
+            }
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function adjustProductPrice(productId, delta) {
+      const item = PRODUCTS.find(p => p.id === productId);
+      if (!item) return;
+      item.price = Math.max(99, Number(item.price) + delta);
+      refreshAllCatalogViews();
+      showToast(`${item.name} updated to ${formatINR(item.price)}`);
+    }
+
+    function setProductPriceDirect(productId, rawVal) {
+      const item = PRODUCTS.find(p => p.id === productId);
+      const parsed = parseInt(rawVal, 10);
+      if (!item || isNaN(parsed) || parsed < 1) {
+        renderAdminList();
+        return;
+      }
+      item.price = parsed;
+      refreshAllCatalogViews();
+      showToast(`${item.name} price set to ${formatINR(item.price)}`);
+    }
+
+    function startEditProduct(productId) {
+      const item = PRODUCTS.find(p => p.id === productId);
+      if (!item) return;
+
+      document.getElementById("form-prod-id").value = item.id;
+      document.getElementById("form-prod-name").value = item.name;
+      document.getElementById("form-prod-cat").value = item.category;
+      document.getElementById("form-prod-price").value = item.price;
+      document.getElementById("form-prod-badge").value = item.badge || "";
+      document.getElementById("form-prod-accent").value = item.accent || "#FF5A1F";
+      document.getElementById("form-prod-specs").value = (item.specs || []).join(", ");
+      document.getElementById("form-prod-desc").value = item.description || "";
+      document.getElementById("form-prod-image").value = item.imageUrl || "";
+      document.getElementById("form-prod-gallery").value = (item.gallery || []).join(", ");
+      document.getElementById("form-prod-video").value = item.videoUrl || "";
+
+      document.getElementById("admin-form-heading").textContent = `Edit Product — ${item.name}`;
+      document.getElementById("btn-save-product").textContent = "Update Product Changes";
+      switchAdminTab("add");
+    }
+
+    function resetAdminForm() {
+      document.getElementById("form-prod-id").value = "";
+      document.getElementById("form-prod-name").value = "";
+      document.getElementById("form-prod-cat").value = "mtb";
+      document.getElementById("form-prod-price").value = "";
+      document.getElementById("form-prod-badge").value = "";
+      document.getElementById("form-prod-accent").value = "#FF5A1F";
+      document.getElementById("form-prod-specs").value = "";
+      document.getElementById("form-prod-desc").value = "";
+      document.getElementById("form-prod-image").value = "";
+      document.getElementById("form-prod-gallery").value = "";
+      document.getElementById("form-prod-video").value = "";
+
+      document.getElementById("admin-form-heading").textContent = "Add New Cycle / Accessory";
+      document.getElementById("btn-save-product").textContent = "Save Product to Storefront";
+    }
+
+    function saveAdminProduct(event) {
+      event.preventDefault();
+      const existingId = document.getElementById("form-prod-id").value.trim();
+      const name = document.getElementById("form-prod-name").value.trim();
+      const category = document.getElementById("form-prod-cat").value;
+      const price = parseInt(document.getElementById("form-prod-price").value, 10);
+      const badge = document.getElementById("form-prod-badge").value.trim() || "New Arrival";
+      const accent = document.getElementById("form-prod-accent").value;
+      const specsRaw = document.getElementById("form-prod-specs").value;
+      const specs = specsRaw.split(",").map(s => s.trim()).filter(Boolean);
+      const description = document.getElementById("form-prod-desc").value.trim();
+      const imageUrl = document.getElementById("form-prod-image").value.trim();
+      const galleryRaw = document.getElementById("form-prod-gallery").value;
+      const gallery = galleryRaw.split(",").map(s => s.trim()).filter(Boolean);
+      const videoUrl = document.getElementById("form-prod-video").value.trim();
+
+      if (!name || isNaN(price) || price < 1) {
+        showToast("Please enter a valid product name and price.");
+        return;
+      }
+
+      const defaultStyle = category === "accessories" ? "acc-helmet" : category;
+
+      if (existingId) {
+        const idx = PRODUCTS.findIndex(p => p.id === existingId);
+        if (idx !== -1) {
+          PRODUCTS[idx] = {
+            ...PRODUCTS[idx],
+            name,
+            category,
+            price,
+            badge,
+            accent,
+            specs: specs.length > 0 ? specs : PRODUCTS[idx].specs,
+            description,
+            imageUrl,
+            gallery: gallery.length > 0 ? gallery : (imageUrl ? [imageUrl] : []),
+            videoUrl,
+            style: PRODUCTS[idx].style || defaultStyle
+          };
+          showToast(`Updated "${name}"!`);
+        }
+      } else {
+        const newProd = {
+          id: `${category}-${Date.now()}`,
+          name,
+          category,
+          subCategory: category === "accessories" ? "Add-ons" : undefined,
+          price,
+          badge,
+          accent,
+          specs: specs.length > 0 ? specs : ["Dutta Cycle & Sons Certified", "GST Digital Bill", "Store Warranty"],
+          description,
+          imageUrl,
+          gallery: gallery.length > 0 ? gallery : (imageUrl ? [imageUrl] : []),
+          videoUrl,
+          style: defaultStyle
+        };
+        PRODUCTS.unshift(newProd);
+        showToast(`Added "${name}" to storefront!`);
+      }
+
+      resetAdminForm();
+      refreshAllCatalogViews();
+      switchAdminTab("manage");
+    }
+
+    function requestDeleteProduct(productId) {
+      pendingDeleteId = productId;
+      renderAdminList();
+    }
+
+    function confirmDeleteProduct(productId) {
+      const target = PRODUCTS.find(p => p.id === productId);
+      PRODUCTS = PRODUCTS.filter(p => p.id !== productId);
+      state.cart = state.cart.filter(c => c.id !== productId);
+      pendingDeleteId = null;
+      refreshAllCatalogViews();
+      showToast(`Deleted "${target ? target.name : "product"}"`);
+    }
+
+    function handleResetCatalogClick() {
+      const btn = document.getElementById("btn-reset-catalog");
+      if (!pendingResetConfirm) {
+        pendingResetConfirm = true;
+        btn.textContent = "Click Again to Confirm Reset";
+        setTimeout(() => {
+          pendingResetConfirm = false;
+          if (btn) btn.textContent = "Reset Defaults";
+        }, 4000);
+        return;
+      }
+      pendingResetConfirm = false;
+      btn.textContent = "Reset Defaults";
+      PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      refreshAllCatalogViews();
+      showToast("Catalog restored to default products & prices.");
+    }
+
+    // ---------------------------------------------------------
+    // 11. INITIALIZE ON PAGE LOAD
+    // ---------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      selectHotspot("suspension");
+      selectCategory("all");
+      renderAccessoriesHighlight();
+      updateDrawerUI();
+      initFlagship360();
+    });
+
+    window.addEventListener("resize", () => {
+      if (flagshipViewer && flagshipViewer.resize) flagshipViewer.resize();
+      if (modal360Viewer && modal360Viewer.resize) modal360Viewer.resize();
+    });
+  </script>
+</body>
+</html>
